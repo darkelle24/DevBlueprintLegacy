@@ -35,9 +35,11 @@ def snapshot_bytes(root, sha: str, path: str) -> bytes | None:
     entry = output(root, "ls-tree", "-z", sha, "--", ":(literal)" + path)
     if not entry:
         return None
-    if not entry.startswith(("100644 blob ", "100755 blob ")):
+    metadata = entry.partition("\t")[0].split()
+    if len(metadata) != 3 or metadata[0] not in {"100644", "100755"} or metadata[1] != "blob":
         raise Error("Version source must be an ordinary file in Git")
-    blob = query(root, "show", f"{sha}:{path}", binary=True)
+    # Git for Windows may stat a long '<sha>:<path>' argument as a filename.
+    blob = query(root, "cat-file", "blob", metadata[2], binary=True)
     if blob.returncode:
         raise Error("Git could not read the requested file from the commit")
     return blob.stdout
