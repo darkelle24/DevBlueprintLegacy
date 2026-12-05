@@ -7,6 +7,56 @@
 
 ---
 
+<!-- blueprint:commit 24bcd6cae4d8946e8bdb61665be9d97396b66399 -->
+## 🐛 fix(changelog,windows): read long Git paths by blob ID
+
+Date : 2026-12-05 · Version : [V1.0.0](#version-100)
+Commit : [`24bcd6cae4d8`](https://github.com/darkelle24/DevBlueprint/commit/24bcd6cae4d8946e8bdb61665be9d97396b66399)
+
+### Résumé
+
+Keep the changelog usable after committing long roadmap paths on Windows.
+
+### 🐛 Corrections
+
+- 🐛 fix(changelog, windows): Read historical files from their resolved Git blob IDs rather than passing long revision-and-path arguments to Git for Windows.
+
+### Références et traçabilité
+
+**📚 Documentation :**
+
+- [git-standard](<docs/guides/git-standard.md>)
+
+<!-- blueprint:commit 5d7b177053b0002decca1bc8ec5a132941e681ec -->
+## ✨ feat(docs,git): normalize document names and automate commit maintenance
+
+Date : 2026-12-05 · Version : [V1.0.0](#version-100)
+Commit : [`5d7b177053b0`](https://github.com/darkelle24/DevBlueprint/commit/5d7b177053b0002decca1bc8ec5a132941e681ec)
+
+### Résumé
+
+Normalize document names and make commit-session maintenance reproducible.
+
+### ✨ Fonctionnalités
+
+- ✨ feat(docs, roadmap): Add descriptive roadmap folders and normalize document names while preserving stable identifiers and repairing references.
+- ✨ feat(git, changelog): Add branch-scoped commit sessions, immediate changelog records, deferred maintenance, and pre-push checks for commit messages and project state.
+
+### 🐛 Corrections
+
+- 🐛 fix(docs, changelog): Verify historical redirects against the rename commit, preserve empty local files, and handle Windows line endings during changelog generation.
+
+### Références et traçabilité
+
+**🧪 Tests et rapports de tests :**
+
+- [M005-F007-T001-qualification-du-nommage-et-des-sessions-git](<docs/roadmap/M005-industrialisation-et-maintenance/F007-diagnostic-et-reparation/tests/M005-F007-T001-qualification-du-nommage-et-des-sessions-git.md>)
+
+**📚 Documentation :**
+
+- [documentation](<docs/guides/documentation.md>)
+- [git-standard](<docs/guides/git-standard.md>)
+
 <!-- blueprint:commit 42a5b31429370fd2b0119ff6cd30e1b9e2dd521d -->
 ## ✨ feat(changelog,docs): archive major versions and repair project references
 
