@@ -41,22 +41,22 @@ dépassés et signale séparément les réponses HTTP temporaires, dont 429
 et les codes 5xx.
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=435b99530836971fca76e7adeb83143a6904a2efbfa0bb8c257faafbb09a5231 -->
+<!-- blueprint:generated sha256=7dd793f6864caa5f75159dd5ac8b7aa0afb4b699ce51e410ee5bc6920b6e41c3 -->
 
 ## Tags
 
-- [Ai Agents](../tags/ai-agents.md)
-- [Automation](../tags/automation.md)
+- [ai-agents](../tags/ai-agents.md)
+- [automation](../tags/automation.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=d95aff490a3dd4fc97a058d85f5778084ac5115889ac5ba60ff3af457af47458 -->
+<!-- blueprint:generated sha256=589e1c1eb308a9c9569500821ff2502b5edb4f79322805a77204884aac21ddad -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [DEC-009 — Capability-adaptive](../decisions/dec-009-capability-adaptive.md) |
+| Associé à | [DEC-009-capability-adaptive](../decisions/DEC-009-capability-adaptive.md) |
 
 <!-- blueprint:relations:end -->

@@ -189,7 +189,7 @@ def historical_roadmap(project, rules, data, shas):
 
 
 def write_views(project: Project, rules: git.Policy, before: dict | None, data: dict, rendered: str, *,
-                positions=None, read_version=None) -> bool:
+                positions=None, read_version=None, relocate_links=True) -> bool:
     from . import changelog_archives
     from .distribution import apply_changes, current_bytes
 
@@ -205,7 +205,7 @@ def write_views(project: Project, rules: git.Policy, before: dict | None, data: 
     views, locations = changelog_archives.render(project, rules, data, positions, rendered, read_version=read_version)
     if source in views:
         raise Error("An archive cannot replace the canonical ledger")
-    pending = changelog_archives.pending(project, main, views, locations)
+    pending = changelog_archives.pending(project, main, views, locations, relocate_links=relocate_links)
     if before != data:
         pending[source] = previous, ledger.serialize(data).encode("utf-8")
     if pending:

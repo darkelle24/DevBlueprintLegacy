@@ -64,6 +64,23 @@ def test_changed_repairs_heading_rename_without_removing_fragment(generated, inv
     assert reader.read_text(encoding="utf-8") == "[Read](docs/guide.md?mode=1#setup)\n"
 
 
+def test_standalone_maintenance_follows_the_selected_older_commit(generated, invoke):
+    docs = generated / "docs"
+    (docs / "old.md").write_text("# Guide\n", encoding="utf-8")
+    reader = generated / "reader.md"
+    reader.write_text("[Read](docs/old.md#guide)\n", encoding="utf-8")
+    commit(generated, "📝 docs: add guide")
+    (docs / "old.md").rename(docs / "middle.md")
+    selected = commit(generated, "📝 docs: move guide")
+    (docs / "middle.md").rename(docs / "current.md")
+    head = commit(generated, "📝 docs: move guide again")
+    args = ("--project", generated, "git", "after-commit", "--commit", selected)
+    assert invoke(*args, "--dry-run")["links_planned"] == 1
+    assert invoke(*args)["links_repaired"] == 1
+    assert reader.read_text(encoding="utf-8") == "[Read](docs/current.md#guide)\n"
+    assert git(generated, "rev-parse", "HEAD") == head
+
+
 def test_staged_check_does_not_accept_untracked_destination(generated, invoke):
     reader = generated / "reader.md"
     reader.write_text("[Read](docs/local-guide.md)\n", encoding="utf-8")

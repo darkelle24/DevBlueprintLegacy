@@ -122,7 +122,7 @@ def details(project: Project, rules: Policy, item: Commit, *, read_version=None)
     current, state = lookup(item.sha)
     result = committed_message(project.root, rules, item)
     is_version_change = bool(item.parents and state == "known" and previous_state != "unknown" and current != previous)
-    from . import changelog_archives, release_ledger as ledger
+    from . import changelog_archives, git_sessions, release_ledger as ledger
 
     path = rules.data["changelog"]["path"]
     touched = changed(source, item)
@@ -139,6 +139,12 @@ def details(project: Project, rules: Policy, item: Commit, *, read_version=None)
     )
     guarded = maintenance_candidate or ledger_path in touched
     protected = True
+    declared = git_sessions.technical(item)
+    verified = False
+    if declared == "changelog":
+        verified = git_sessions.changelog_target(project, rules, item) is not None
+    elif declared == "maintenance":
+        verified = git_sessions.terminal_valid(project, rules, item)
     if guarded and item.parents:
         previous_data = ledger.load(project, item.parents[0])
         current_data = ledger.load(project, item.sha)
@@ -171,7 +177,8 @@ def details(project: Project, rules: Policy, item: Commit, *, read_version=None)
         "version_uncertain": state in {"unknown", "absent"} and rules.data["version"]["format"] != "none"
         or previous_state == "unknown",
         "commit_link": commit_link(source, item.sha),
-        "maintenance": maintenance_candidate and protected,
+        "maintenance": verified if declared else maintenance_candidate and protected,
+        "invalid_technical_commit": bool(declared and not verified),
         "maintenance_altered_history": guarded and not protected,
         "commands": [
             f"git show --no-patch --format=fuller {item.sha}",
@@ -517,7 +524,8 @@ def scan(project: Project, rules: Policy, *, at: str | None = None, before: str 
             # Legacy renderers may use different section headings and omit END.
             same_legacy_markers = (legacy_view and at and previous.strip() and blocks.keys() == data["entries"].keys()
                                    and all(issue["code"] == "missing-end-marker" for issue in view_issues))
-            if not same_legacy_markers:
+            same_legacy_signal = at and re.sub(r"(?m)^\*\*BREAKING CHANGE\*\*$", "💥 **BREAKING CHANGE**", previous) == projected[path]
+            if not same_legacy_markers and not same_legacy_signal:
                 metadata.append({"code": "generated-changelog-drift", "path": path})
         for name, expected in projected.items():
             if name == path:
@@ -559,6 +567,8 @@ def scan(project: Project, rules: Policy, *, at: str | None = None, before: str 
             version_base = sha
     for i, sha in enumerate(sequence[first:], first):
         item = details(project, rules, commit(root, sha), read_version=read_version)
+        if item["invalid_technical_commit"]:
+            issues.append({"code": "invalid-technical-commit", "sha": sha})
         if item["version_changed"]:
             item["version_range"] = {
                 "after": version_base, "through": sha,

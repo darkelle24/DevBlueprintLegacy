@@ -118,26 +118,26 @@ Les futures économies d’appels IA peuvent venir d’un rapport mécanique sur
 agrégation des preuves de test par outil, version et plateforme.
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=4a8374e6e4fbfeaf095c33ecf9b75f436b33ed965a2cc8cf7ba5d4ccb60eb979 -->
+<!-- blueprint:generated sha256=f7ef31ce48cdcba667811d78dfc47a4bd36ab247fd61941906188fd110f93ea0 -->
 
 ## Tags
 
-- [Automation](../tags/automation.md)
-- [Ai Agents](../tags/ai-agents.md)
+- [automation](../tags/automation.md)
+- [ai-agents](../tags/ai-agents.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=cae95115bec8c003d407515b364b73d513510645646eaaf756612540d1cbcb49 -->
+<!-- blueprint:generated sha256=c41ac2229072356dacc5e1a7c01ad72157adb0b77cff609eca307f0f60b4e9a7 -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Valide | [ARC-001 — Architecture de DevBlueprint V0.1](../architecture/architecture.md) |
-| Valide | [DEC-006 — Skills-first](../decisions/dec-006-skills-first.md) |
-| Valide | [DEC-007 — Reuse-first](../decisions/dec-007-reuse-first.md) |
-| Valide | [DEC-008 — Generalist-first](../decisions/dec-008-generalist-first.md) |
-| Valide | [DEC-009 — Capability-adaptive](../decisions/dec-009-capability-adaptive.md) |
+| Valide | [architecture](../architecture/architecture.md) |
+| Valide | [DEC-006-skills-first](../decisions/DEC-006-skills-first.md) |
+| Valide | [DEC-007-reuse-first](../decisions/DEC-007-reuse-first.md) |
+| Valide | [DEC-008-generalist-first](../decisions/DEC-008-generalist-first.md) |
+| Valide | [DEC-009-capability-adaptive](../decisions/DEC-009-capability-adaptive.md) |
 
 <!-- blueprint:relations:end -->

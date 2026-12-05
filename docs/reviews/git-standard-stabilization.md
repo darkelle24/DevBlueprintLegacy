@@ -124,24 +124,24 @@ les tests et la revue locale. L'audit indépendant de release et
 l'accord humain restent en attente.
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=e54c84e366becd9361532420abab60b3f37a23bdf06e0669eb7fa50d3cc65de1 -->
+<!-- blueprint:generated sha256=4d28458057505de465b06478b334c3c4a9548e6ae5a6c14e9bb525ac69989a1b -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Valide | [DEC-003 — Standard Git Gitmoji et changelog de premier parent](../decisions/git-standard.md) |
-| Associé à | [REV-003 — Validation du standard Git, changelog et release](git-standard.md) |
+| Valide | [git-standard — decisions](../decisions/git-standard.md) |
+| Associé à | [git-standard — reviews](git-standard.md) |
 
 <!-- blueprint:relations:end -->
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=c7cc08b12ff6b2adb32ec784e2d76b9a79846f80157921db96ee57357fb10e40 -->
+<!-- blueprint:generated sha256=67a046917362aaf2d8256ca6793033400407a05fa9856c5766595c97e9208b1f -->
 
 ## Tags
 
-- [Git](../tags/git.md)
-- [Changelog](../tags/changelog.md)
-- [Release](../tags/release.md)
+- [git](../tags/git.md)
+- [changelog](../tags/changelog.md)
+- [release](../tags/release.md)
 
 <!-- blueprint:tags:end -->

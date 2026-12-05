@@ -67,7 +67,7 @@ def render(project, rules, data, positions, combined, *, read_version=None, at=N
     return views, locations
 
 
-def pending(project, main, views, locations):
+def pending(project, main, views, locations, *, relocate_links=True, rescan_links=False):
     paths = {main, *views}
     old_archives = set()
     if project.path(INDEX).is_file():
@@ -87,7 +87,7 @@ def pending(project, main, views, locations):
             if path not in {main, INDEX} and before is not None and path not in old_archives:
                 raise Error(f"Archive already exists outside the generated layout: {path}")
             changes[path] = before, text.encode("utf-8")
-    if not locations or not changes:
+    if not relocate_links or not locations or not (changes or rescan_links):
         return changes
     for name in sorted(document_links.discover(project) - paths):
         if not name.casefold().endswith((".md", ".markdown")):

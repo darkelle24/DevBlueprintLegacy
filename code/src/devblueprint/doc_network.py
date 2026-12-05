@@ -50,7 +50,7 @@ TYPE_LABELS = {
 NETWORK_CHECKS = [*CHECKS, "tag-pages", "generated-markdown", "documentation-index"]
 CACHE_PATH = ".local/documentation-sync.json"
 # Bump whenever a change to the renderer may invalidate previously verified Markdown.
-CACHE_VERSION = 2
+CACHE_VERSION = 4
 
 
 class Network:
@@ -99,6 +99,10 @@ class Network:
             }
             for name in data["tags"]:
                 self.members[name].append(document_id)
+        self.label_paths = defaultdict(set)
+        for document in self.documents.values():
+            path = document["path"]
+            self.label_paths[doc_sections.reference_label(path).casefold()].add(path)
         for document in self.documents.values():
             for edge in document["outgoing"]:
                 if edge["resolved"] and "project" not in edge:
@@ -155,10 +159,10 @@ class Network:
 
     def document_link(self, source: str, document_id: str) -> str:
         document = self.documents[document_id]
-        label = f"{document_id} — {document['title']}"
-        if document["archived"]:
-            label += " (archive)"
-        return doc_sections.link(source, document["path"], label)
+        destination = document["path"]
+        stem = doc_sections.reference_label(destination)
+        label = doc_sections.reference_label(destination, self.label_paths[stem.casefold()])
+        return doc_sections.link(source, destination, label)
 
     def sections(self, document: dict, tags: dict) -> dict:
         source = document["path"]
@@ -166,7 +170,7 @@ class Network:
         for name in document["tags"]:
             if name in tags:
                 tag = tags[name]
-                links.append(f"- {doc_sections.link(source, tag['path'], tag['title'])}")
+                links.append(f"- {doc_sections.link(source, tag['path'])}")
         rows = []
         for edge in document["outgoing"]:
             if "url" in edge:

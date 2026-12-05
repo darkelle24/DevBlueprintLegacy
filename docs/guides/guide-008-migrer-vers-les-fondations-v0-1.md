@@ -48,22 +48,22 @@ depuis un environnement de développement Linux avec Python et Node.js
 compatibles. Les images de production n’installent aucun de ces validateurs.
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=e609fffa1a45ff0c0308b35ce905ff1f83833f28a3c94333c001b2c871c3689e -->
+<!-- blueprint:generated sha256=cffdf4f475e9bff3ca5cfbba27bddda5ad18748dafb8a984d9afb247995edc7f -->
 
 ## Tags
 
-- [Automation](../tags/automation.md)
+- [automation](../tags/automation.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=6048436ceae5f3f4c4a9b3d44efa25b290c16003185d97a23315ed581560b096 -->
+<!-- blueprint:generated sha256=0fbe59a1d32cda47a9c19827afaae7f2a3265d0920dd2953a715915dc96a18ec -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [DEC-002 — Développer DevBlueprint sur un socle installé et versionné](../decisions/self-hosting.md) |
-| Associé à | [DEC-007 — Reuse-first](../decisions/dec-007-reuse-first.md) |
+| Associé à | [self-hosting — decisions](../decisions/self-hosting.md) |
+| Associé à | [DEC-007-reuse-first](../decisions/DEC-007-reuse-first.md) |
 
 <!-- blueprint:relations:end -->

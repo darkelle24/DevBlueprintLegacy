@@ -9,7 +9,7 @@ from pathlib import PurePosixPath
 from posixpath import dirname, join, normpath
 from urllib.parse import unquote, urlsplit
 
-from . import changelog, documentation
+from . import changelog, doc_sections, documentation
 from .core import Error, portable
 
 
@@ -50,7 +50,7 @@ STEMS = {
     "decision": "decision", "migration": "migration", "requests": "prompt",
     "progress": "documentation",
 }
-ROADMAP_PATH = re.compile(r"(M[0-9]+)(?:/(F[0-9]+))?/", re.IGNORECASE)
+ROADMAP_PATH = re.compile(r"(M[0-9]+)(?:-[^/]+)?/(?:((?:F)[0-9]+)(?:-[^/]+)?/)?", re.IGNORECASE)
 GENERIC = re.compile(r"R[ée]f[ée]rence\s+[0-9]+", re.IGNORECASE)
 GROUPS = {f"**{label} :**" for label in CATEGORIES.values()}
 LEGACY_GROUPS = {"**📝 Prompts :**": "**💬 Prompts et demandes :**", "**🔄 Guides de migration :**": "**📦 Migrations :**"}
@@ -190,7 +190,7 @@ def read_link(line, resolver, *, validate=True):
 
 
 def display_name(ref):
-    return PurePosixPath(ref.name).stem if ref.path else ref.name
+    return doc_sections.reference_label(ref.name) if ref.path else ref.name
 
 
 def generated_label(label, ref, resolver):
@@ -208,9 +208,11 @@ def generated_label(label, ref, resolver):
     if ref.document_id:
         identifier = ref.document_id.rsplit(":", 1)[-1]
         names.add(identifier + path.suffix)
+        if metadata:
+            names.add(f"{ref.document_id} — {metadata['title']}")
     for name in names:
         display = escape_label(name)
-        if label == display or any(
+        if label.casefold() == display.casefold() or any(
             label == display + " — " + escape_label("/".join(path.parts[i:-1]) or ".")
             for i in range(len(path.parts))
         ):
@@ -228,20 +230,9 @@ def labels(links):
 
     for link in links:
         ref = link.reference
-        label = link.label or escape_label(display_name(ref))
         candidates = paths[display_name(ref).casefold()]
-        if link.label is None and ref.path and len(candidates) > 1:
-            parents = PurePosixPath(ref.path).parts[:-1]
-            depth = 1
-            while parents and depth < len(parents) and any(
-                PurePosixPath(other).parts[:-1][-depth:] == parents[-depth:] for other in candidates - {ref.path}
-            ):
-                depth += 1
-            location = "/".join(parents[-depth:]) or "."
-            suffix = f" — {escape_label(location)}"
-            if not label.endswith(suffix):
-                label += suffix
-        yield label
+        yield link.label or escape_label(doc_sections.reference_label(ref.path, candidates)
+                                         if ref.path else display_name(ref))
 
 
 def render(links, *, annotated=()):

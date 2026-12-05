@@ -131,7 +131,7 @@ génère les réglages MCP sur le poste. Il utilise le plan Docker de développe
 un volume de projet dédié et un lanceur SSH borné sur l'hôte. Le client conserve
 sa connexion au fournisseur IA. La recette isole le processus distant, et
 l'opérateur contrôle les transferts réseau externes et l'administration Docker.
-[Design et critères de qualification](../design/des-003-espaces-developpement-distants.md)
+[Design et critères de qualification](../design/DES-003-espaces-developpement-distants.md)
 
 ## Réseau documentaire
 
@@ -186,18 +186,18 @@ du réseau documentaire. L’application des restrictions et l’exécution des
 [Hermes](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills)
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=2ddf214195d9e8eaf82839aef5e788c4e57f328075408d689a16f8ecdfc339c3 -->
+<!-- blueprint:generated sha256=f2d98428b32046a18eb0386e140c600d429410849328926f84cca23dd1d66b2e -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Implémente | [DEC-001 — Choix techniques de la V0.1](../decisions/decisions.md) |
-| Implémente | [DEC-002 — Développer DevBlueprint sur un socle installé et versionné](../decisions/self-hosting.md) |
-| Implémente | [DEC-005 — Déléguer les opérations déterministes aux outils](../decisions/deterministic-automation.md) |
-| Implémente | [DEC-006 — Skills-first](../decisions/dec-006-skills-first.md) |
-| Implémente | [DEC-007 — Reuse-first](../decisions/dec-007-reuse-first.md) |
-| Implémente | [DEC-008 — Generalist-first](../decisions/dec-008-generalist-first.md) |
-| Implémente | [DEC-009 — Capability-adaptive](../decisions/dec-009-capability-adaptive.md) |
+| Implémente | [decisions](../decisions/decisions.md) |
+| Implémente | [self-hosting — decisions](../decisions/self-hosting.md) |
+| Implémente | [deterministic-automation](../decisions/deterministic-automation.md) |
+| Implémente | [DEC-006-skills-first](../decisions/DEC-006-skills-first.md) |
+| Implémente | [DEC-007-reuse-first](../decisions/DEC-007-reuse-first.md) |
+| Implémente | [DEC-008-generalist-first](../decisions/DEC-008-generalist-first.md) |
+| Implémente | [DEC-009-capability-adaptive](../decisions/DEC-009-capability-adaptive.md) |
 
 <!-- blueprint:relations:end -->

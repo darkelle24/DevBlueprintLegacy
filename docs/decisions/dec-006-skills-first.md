@@ -30,22 +30,22 @@ déterministes. Le catalogue CI vérifie les dépendances et les références.
 [Conception des Agent Skills par Anthropic](https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills)
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=1c4872fe0c8e02271ec7e8c04a377b8b9fd4cae67b6e68d1a279f9294f5dc144 -->
+<!-- blueprint:generated sha256=e525d324840400f9d1a5cc9871a32348391c24440e290fd311794c9b1dc044d9 -->
 
 ## Tags
 
-- [Ai Agents](../tags/ai-agents.md)
-- [Documentation](../tags/documentation.md)
+- [ai-agents](../tags/ai-agents.md)
+- [documentation](../tags/documentation.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=407347f420050d35d7f9bc617bc8a4867147383b574047266840f81ef00e7563 -->
+<!-- blueprint:generated sha256=a5c271b6bfd2ee0978c71f5aa6f98183d8fb2f2044b16807df9756e2e5472467 -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [DEC-005 — Déléguer les opérations déterministes aux outils](deterministic-automation.md) |
+| Associé à | [deterministic-automation](deterministic-automation.md) |
 
 <!-- blueprint:relations:end -->

@@ -183,8 +183,9 @@ def records(project):
 
 
 def path_for(project, owner, stem):
-    folder = owner.replace("-", "/", 1)
-    return f"{project.logical('documentation')}/roadmap/{folder}/{stem}.md"
+    from .prompt_records import folder
+
+    return f"{folder(project, owner)}/{stem}.md"
 
 
 def location(project, kind, owner, token=None):

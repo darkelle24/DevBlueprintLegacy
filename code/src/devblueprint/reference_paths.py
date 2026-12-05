@@ -22,7 +22,8 @@ class Operation:
 
 
 def entries(project, *options, index=None):
-    return {path for path in git(project.root, "ls-files", "-z", *options, index=index).split("\0") if path}
+    return {path for path in git(project.root, "-c", "core.ignorecase=false", "ls-files", "-z", *options,
+                                 index=index).split("\0") if path}
 
 
 def diff(project, *revisions, exact=False, index=None):

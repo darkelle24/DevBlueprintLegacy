@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 
 from . import audit, changelog, changelog_merge, changelog_migration, changelog_record, git_standard as git, release, release_ledger, release_manager, versions
+from . import git_sessions
 from .core import Error, Project, portable
 
 
@@ -15,14 +16,15 @@ def register(commands, action):
     group = action(commands, "git", "validate Git conventions and manage the local hook").add_subparsers(
         dest="operation", required=True)
     action(group, "status", "show configured branch, commit coverage and hook state")
+    git_sessions.register(group, action)
     validate = action(group, "validate", "validate a proposed message or a committed range")
     validate.add_argument("--message-file", type=Path)
     validate.add_argument("--hook", action="store_true", help="use Git's actual hook context")
     validate.add_argument("--base", help="exclusive first-parent reference")
     validate.add_argument("--head", help="inclusive commit reference")
     hooks = action(group, "hooks", "manage the commit-msg hook").add_subparsers(dest="hook_operation", required=True)
-    action(hooks, "install", "install the project hook explicitly", plan=True)
-    action(hooks, "uninstall", "remove the DevBlueprint hook", plan=True)
+    action(hooks, "install", "install the project hook explicitly", plan=True).add_argument("--pre-push", action="store_true")
+    action(hooks, "uninstall", "remove the DevBlueprint hook", plan=True).add_argument("--pre-push", action="store_true")
     draft = action(group, "commit-message", "compose and validate an explicit message")
     draft.add_argument("--type", required=True)
     draft.add_argument("--scope")
@@ -161,6 +163,15 @@ def execute(arguments, project: Project) -> dict | str:
                                                             versions.require(arguments.right))}
     rules = git.policy(project)
     root = git.repo(project)
+    if arguments.command == "git":
+        if operation == "session":
+            return git_sessions.session(arguments, project, rules)
+        if operation == "after-commit":
+            return git_sessions.after_commit(arguments, project, rules)
+        if operation == "before-commit":
+            return git_sessions.before_commit(project, rules, arguments.message_file)
+        if operation == "before-push":
+            return git_sessions.before_push(project, arguments.head)
     if arguments.command == "release":
         if operation == "prompt":
             return generated_prompt(arguments, release.prompt(project, rules, arguments.version, arguments.agent))
@@ -281,7 +292,7 @@ def execute(arguments, project: Project) -> dict | str:
             }
         return report
     if operation == "hooks":
-        return git.hook_action(project, arguments.hook_operation, plan=arguments.plan)
+        return git.hook_action(project, arguments.hook_operation, plan=arguments.plan, pre_push=arguments.pre_push)
     if operation == "ci":
         return release.github_event(project, rules, arguments.event_file, arguments.output,
                                     event_name=arguments.event_name, event_ref=arguments.event_ref)
@@ -331,6 +342,9 @@ def execute(arguments, project: Project) -> dict | str:
         if arguments.hook and result["ok"]:
             from .document_links import staged_issues
 
+            if git_sessions.read_session(project):
+                return git_sessions.before_commit(project, rules, arguments.message_file, hook=True,
+                                                  index=os.environ.get("GIT_INDEX_FILE"))
             if issues := staged_issues(project, os.environ.get("GIT_INDEX_FILE")):
                 result = result | {"ok": False, "unresolved_references": len(issues), "reference_issues": issues[:10]}
         return result

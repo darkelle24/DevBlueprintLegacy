@@ -3,11 +3,118 @@
 from collections import defaultdict
 from functools import cached_property, lru_cache
 from hashlib import sha256
+from html import escape
 from io import BytesIO
+from pathlib import PurePosixPath
 from urllib.parse import quote, urlsplit, urlunsplit
 
-from . import changelog, documentation, git_standard as git
+from . import changelog, document_links, documentation, git_standard as git, reference_paths
 from .core import Error
+
+
+def verified_link_repair(project, at, source, target, previous, current):
+    from .document_naming import is_normalization
+
+    @lru_cache(maxsize=None)
+    def metadata(path):
+        text = changelog.snapshot(project.root, at, path)
+        return documentation.parse_markdown_metadata(text) if text is not None else None
+
+    if reference_paths.private(source) or reference_paths.private(target) or not is_normalization(
+        project, source, target, metadata
+    ):
+        return False
+
+    if previous.startswith(b"\xef\xbb\xbf") != current.startswith(b"\xef\xbb\xbf"):
+        return False
+    before, after = (data.decode("utf-8-sig") for data in (previous, current))
+    old_links = list(document_links.markdown_references(before))
+    new_links = list(document_links.markdown_references(after))
+    if len(old_links) != len(new_links):
+        return False
+
+    # Replay only the deterministic URL edits. All other text must match the Git blob.
+    for old, new in reversed(list(zip(old_links, new_links))):
+        href = after[new.start:new.end]
+        if href == before[old.start:old.end]:
+            continue
+        if (old.html, old.wiki) != (new.html, new.wiki):
+            return False
+        root_wiki = old.wiki and not old.value.startswith(("./", "../", "#"))
+        old_base, new_base = ("_", "_") if root_wiki else (source, target)
+        first = document_links.local_reference(old.value, old_base)
+        second = document_links.local_reference(new.value, new_base)
+        if not first or not second or first[1] != second[1]:
+            return False
+        if first[0] == second[0]:
+            if PurePosixPath(old_base).parent == PurePosixPath(new_base).parent:
+                return False
+        elif not is_normalization(project, first[0], second[0], metadata):
+            return False
+        expected = document_links.relative_reference(new_base, *second)
+        if href != (escape(expected, quote=True) if old.html else expected):
+            return False
+        before = before[:old.start] + href + before[old.end:]
+    return before == after
+
+
+def verified_move(resolver, old, new):
+    """Verify provenance at the move, separately from current destination validity."""
+    first, second = urlsplit(old), urlsplit(new)
+    if first.scheme or first.netloc or second.scheme or second.netloc:
+        return False
+    if (first.query, first.fragment) != (second.query, second.fragment) or not resolver.valid(new):
+        return False
+    source, target = resolver.resolve(old).path, resolver.resolve(new).path
+    if not source or not target or source == target or (source.casefold() != target.casefold() and resolver.valid(old)):
+        return False
+    project = resolver.project
+    root = project.root
+    head = resolver.at or git.revision(root, "HEAD", empty=True)
+    if not head:
+        return False
+    try:
+        if not resolver.at:
+            original, destination = project.path(source), project.path(target)
+            if (original.exists() and original.resolve().relative_to(root).as_posix() == source
+                    or not destination.is_file() or destination.resolve().relative_to(root).as_posix() != target):
+                return False
+        source_at = head
+        previous = changelog.snapshot_bytes(root, source_at, source)
+        if previous is None:
+            removals = reference_paths.removals(project, source, head)
+            if len(removals) != 1:
+                return False
+            renamed = removals[0]
+            source_at = git.revision(root, renamed + "^1")
+            previous = changelog.snapshot_bytes(root, source_at, source)
+            moved = changelog.snapshot_bytes(root, renamed, target)
+            if moved is None or changelog.snapshot_bytes(root, source_at, target) is not None:
+                return False  # The destination must first appear on the deletion edge.
+            if renamed != head and git.output(root, "log", "-1", "--no-patch", "--first-parent",
+                                              "--diff-merges=first-parent", "--no-renames", "--diff-filter=DT",
+                                              "--format=%H", f"{renamed}..{head}", "--", ":(literal)" + target):
+                return False  # A removed or replaced path no longer has the same provenance.
+        elif resolver.at:
+            return False  # Both paths still exist in the requested Git snapshot.
+        else:
+            moved = destination.read_bytes()
+        if previous is None:
+            return False
+        previous, moved = (data.replace(b"\r\n", b"\n") for data in (previous, moved))
+        if previous == moved:
+            return True
+        if any(PurePosixPath(path).suffix.casefold() not in document_links.MARKDOWN for path in (source, target)):
+            return False
+        before = documentation.parse_markdown_metadata(previous.decode("utf-8-sig"))
+        if before:
+            after = documentation.parse_markdown_metadata(moved.decode("utf-8-sig"))
+            return bool(after and before["id"] == after["id"] and before["type"] == after["type"])
+        if source_at == head and changelog.snapshot_bytes(root, source_at, target) is not None:
+            return False
+        return verified_link_repair(project, source_at, source, target, previous, moved)
+    except (Error, OSError, ValueError):
+        return False
 
 
 class Imports:
@@ -92,7 +199,8 @@ def verified(project, path, text, redirects, at=None):
 
         imports = Imports(Resolver(project, path, text, at=at))
         issues = [{"code": "unverified-reference-redirect", "reference": old}
-                  for old, new in redirects.items() if imports.resolve(old) != new]
+                  for old, new in redirects.items() if imports.resolve(old) != new
+                  and not verified_move(imports.resolver, old, new)]
         if issues:
             raise Error("References no longer match their verified native import", result={"issues": issues})
     return redirects

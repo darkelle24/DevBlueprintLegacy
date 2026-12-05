@@ -2,9 +2,63 @@
 
 from contextlib import nullcontext
 from difflib import unified_diff
+from urllib.parse import quote
 
-from . import changelog, changelog_archives, changelog_redirects, changelog_references as refs, release_ledger as ledger, release_manager
+from . import changelog, changelog_archives, changelog_redirects, changelog_references as refs, document_links
+from . import release_ledger as ledger, release_manager
 from .core import Error, atomic_write
+from .distribution import current_bytes
+
+
+def relocated_views(project, rules, moves):
+    """Keep ledger entries intact while updating the destinations of live views."""
+    data = ledger.load(project)
+    if data is None:
+        return {}
+    source = ledger.source_path(project)
+    path = rules.data["changelog"]["path"]
+    index = ledger.positions(release_manager.sequence(project, rules, worktree=True))
+    redirects = dict(data.get("reference_redirects", {}))
+
+    def destination(href):
+        parsed = document_links.local_reference(href, path)
+        if parsed and parsed[0] in moves:
+            return document_links.relative_reference(path, moves[parsed[0]], parsed[1])
+        return None
+
+    for href, target in list(redirects.items()):
+        if updated := destination(target):
+            redirects[href] = updated
+
+    def visit(value):
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key != "reference_redirects":
+                    visit(child)
+        elif isinstance(value, list):
+            for child in value:
+                visit(child)
+        elif isinstance(value, str):
+            if value in moves:
+                href = changelog.project_reference_href(quote(value, safe="/"), path)
+                redirects[href] = destination(href)
+            for link in document_links.markdown_references(value):
+                if updated := destination(link.value):
+                    redirects[link.value] = updated
+
+    if moves:
+        visit(data)
+        for link in document_links.markdown_references(ledger.render_history_source(project, rules, data, index)):
+            if updated := destination(link.value):
+                redirects[link.value] = updated
+    after = data | {"reference_redirects": redirects} if redirects != data.get("reference_redirects", {}) else data
+    ledger.validate(after)
+    rendered = ledger.render_history(project, rules, after, index)
+    views, locations = changelog_archives.render(project, rules, after, index, rendered)
+    pending = changelog_archives.pending(project, path, views, locations, rescan_links=True)
+    if after != data:
+        pending[source] = current_bytes(project, source), ledger.serialize(after).encode("utf-8")
+    return pending
 
 
 def plan(text, resolver, replacements, *, path, report, details=False, installed=(), redirects=None, imports=None):

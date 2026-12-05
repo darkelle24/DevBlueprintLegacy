@@ -184,13 +184,26 @@ workflows:
       skills:
       - blueprint-testing
       - blueprint-documentation
-      optional_skills:
-      - blueprint-git
+      optional_skills: []
       validate:
       - doc sync --check
       - docs links check --changed
       - validate
       when: always
+  commit-session:
+    description: Enregistrer les changements remis par les agents développeurs et vérifier la session.
+    preload:
+    - blueprint-git
+    - blueprint-changelog
+    modules: []
+    steps:
+    - id: review-session
+      skills:
+      - blueprint-git
+      optional_skills: []
+      validate:
+      - git before-push
+      when: approval-required
   bugfix:
     description: Corriger un défaut avec une reproduction et un test ciblé.
     preload:

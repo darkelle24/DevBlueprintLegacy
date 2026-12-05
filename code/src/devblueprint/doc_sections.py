@@ -4,6 +4,7 @@ import hashlib
 import posixpath
 import re
 import textwrap
+from pathlib import PurePosixPath
 from urllib.parse import quote
 
 from .core import Error
@@ -21,9 +22,23 @@ def text_label(value: str) -> str:
     return " ".join(value.split()).translate(ESCAPE_TEXT)
 
 
-def link(source: str, destination: str, label: str) -> str:
+def reference_label(destination: str, candidates=()) -> str:
+    path = PurePosixPath(destination)
+    alternatives = [PurePosixPath(other) for other in candidates if other != destination]
+    if not alternatives:
+        return path.stem
+    parents = path.parts[:-1]
+    for depth in range(1, len(parents) + 1):
+        if all(other.parts[:-1][-depth:] != parents[-depth:] for other in alternatives):
+            return f"{path.stem} — {'/'.join(parents[-depth:])}"
+    if all(other.parent != path.parent for other in alternatives):
+        return f"{path.stem} — {path.parent}"
+    return path.name
+
+
+def link(source: str, destination: str, label: str | None = None) -> str:
     relative = posixpath.relpath(destination, posixpath.dirname(source) or ".")
-    return f"[{text_label(label)}]({quote(relative, safe='/')})"
+    return f"[{text_label(reference_label(destination) if label is None else label)}]({quote(relative, safe='/')})"
 
 
 def summary_lines(summary: str) -> list[str]:

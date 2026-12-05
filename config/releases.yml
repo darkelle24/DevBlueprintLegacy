@@ -1479,21 +1479,46 @@ reference_display:
     - [bootstrap](<docs/guides/bootstrap.md>)
 native_navigation: true
 reference_redirects:
-  docs/roadmap/M04/F10/audits/AUD-E15F03F65838481A.md: docs/roadmap/M004/F010/audits/M004-F010-A002-audit-de-la-navigation-et-de-la-tracabilite-publiee.md
-  docs/roadmap/M04/F10/tests/TEST-E5A82D2E50D64A17.md: docs/roadmap/M004/F010/tests/M004-F010-T002-verifications-de-la-navigation-et-de-la-tracabilite-publiee.md
-  docs/roadmap/M04/F10/requests/REQ-D43156434C214411.md: docs/roadmap/M004/F010/prompts/M004-F010-P003-navigation-markdown-et-validations-publiees.md
-  docs/roadmap/M04/F10/F10.md: docs/roadmap/M004/F010/M004-F010.md
-  docs/roadmap/M04/F10/audits/AUD-D189337DBD2D4986.md: docs/roadmap/M004/F010/audits/M004-F010-A001-auto-relecture-des-references-du-changelog.md
-  docs/roadmap/M04/F10/tests/TEST-09733E4660944063.md: docs/roadmap/M004/F010/tests/M004-F010-T001-verifications-des-references-du-changelog.md
-  docs/roadmap/m02.md: docs/roadmap/M002/M002.md
-  docs/roadmap/m05.md: docs/roadmap/M005/M005.md
+  docs/roadmap/M04/F10/audits/AUD-E15F03F65838481A.md: docs/roadmap/M004-automatisation-intelligente-et-audits/F010-references-documentaires-du-changelog/audits/M004-F010-A002-audit-de-la-navigation-et-de-la-tracabilite-publiee.md
+  docs/roadmap/M04/F10/tests/TEST-E5A82D2E50D64A17.md: docs/roadmap/M004-automatisation-intelligente-et-audits/F010-references-documentaires-du-changelog/tests/M004-F010-T002-verifications-de-la-navigation-et-de-la-tracabilite-publiee.md
+  docs/roadmap/M04/F10/requests/REQ-D43156434C214411.md: docs/roadmap/M004-automatisation-intelligente-et-audits/F010-references-documentaires-du-changelog/prompts/M004-F010-P003-navigation-markdown-et-validations-publiees.md
+  docs/roadmap/M04/F10/F10.md: docs/roadmap/M004-automatisation-intelligente-et-audits/F010-references-documentaires-du-changelog/M004-F010.md
+  docs/roadmap/M04/F10/audits/AUD-D189337DBD2D4986.md: docs/roadmap/M004-automatisation-intelligente-et-audits/F010-references-documentaires-du-changelog/audits/M004-F010-A001-auto-relecture-des-references-du-changelog.md
+  docs/roadmap/M04/F10/tests/TEST-09733E4660944063.md: docs/roadmap/M004-automatisation-intelligente-et-audits/F010-references-documentaires-du-changelog/tests/M004-F010-T001-verifications-des-references-du-changelog.md
+  docs/roadmap/m02.md: docs/roadmap/M002-ecosysteme-doutils-integre/M002.md
+  docs/roadmap/m05.md: docs/roadmap/M005-industrialisation-et-maintenance/M005.md
   openspec/changes/universal-testing/proposal.md: docs/roadmap/archive/PROJECT-legacy-proposal-11bf5c03966f15c0.md
-  openspec/changes/roadmap-generations/specs/git-standard/spec.md: docs/roadmap/M001/F006/archive/M001-F006-legacy-spec-9e938066ff53e653.md
-  openspec/changes/release-management/tasks.md: docs/roadmap/M001/F005/archive/M001-F005-legacy-tasks-476c576129798c61.md
+  openspec/changes/roadmap-generations/specs/git-standard/spec.md: docs/roadmap/M001-fondations-et-stabilisation/F006-roadmap-et-versionnement-par-generations/archive/M001-F006-legacy-spec-9e938066ff53e653.md
+  openspec/changes/release-management/tasks.md: docs/roadmap/M001-fondations-et-stabilisation/F005-qualification-des-releases-et-migration-du-verrou/archive/M001-F005-legacy-tasks-476c576129798c61.md
   openspec/specs/self-hosting/spec.md: docs/roadmap/archive/PROJECT-legacy-spec-01f23ee578c06b2f.md
-  openspec/changes/add-remote-workspace/tasks.md: docs/roadmap/M001/F007/archive/M001-F007-legacy-tasks-9350c9707ba011dd.md
-  openspec/changes/add-remote-workspace/proposal.md: docs/roadmap/M001/F007/archive/M001-F007-legacy-proposal-30b8c61dc20868cf.md
-  openspec/changes/release-management/specs/release-management/spec.md: docs/roadmap/M001/F005/archive/M001-F005-legacy-spec-f51ed1aae894a89f.md
+  openspec/changes/add-remote-workspace/tasks.md: docs/roadmap/M001-fondations-et-stabilisation/F007-qualification-du-workspace-distant/archive/M001-F007-legacy-tasks-9350c9707ba011dd.md
+  openspec/changes/add-remote-workspace/proposal.md: docs/roadmap/M001-fondations-et-stabilisation/F007-qualification-du-workspace-distant/archive/M001-F007-legacy-proposal-30b8c61dc20868cf.md
+  openspec/changes/release-management/specs/release-management/spec.md: docs/roadmap/M001-fondations-et-stabilisation/F005-qualification-des-releases-et-migration-du-verrou/archive/M001-F005-legacy-spec-f51ed1aae894a89f.md
   openspec/specs/adaptive-foundations/spec.md: docs/roadmap/archive/PROJECT-legacy-spec-73bf90fed577ef13.md
   openspec/specs/documentation-network/spec.md: docs/roadmap/archive/PROJECT-legacy-spec-b83137699a8230e2.md
   openspec/specs/git-standard/spec.md: docs/roadmap/archive/PROJECT-legacy-spec-d6a1b67dd61ec8a4.md
+  docs/reviews/rev-009-audit-de-cloture-v0-1-et-passage-vers-v0-2-0.md: docs/reviews/REV-009-audit-de-cloture-v0-1-et-passage-vers-v0-2-0.md
+  docs/reviews/rev-006-validation-des-fondations-adaptatives-v0-1.md: docs/reviews/REV-006-validation-des-fondations-adaptatives-v0-1.md
+  docs/guides/guide-010-gestion-des-versions.md: docs/guides/GUIDE-010-gestion-des-versions.md
+  docs/reference/ref-003-bilan-gestion-des-versions.md: docs/reference/REF-003-bilan-gestion-des-versions.md
+  docs/guides/guide-011-espace-developpement-distant.md: docs/guides/GUIDE-011-espace-developpement-distant.md
+  docs/reviews/rev-007-espaces-developpement-distants.md: docs/reviews/REV-007-espaces-developpement-distants.md
+  docs/reviews/rev-008-audit-global-devblueprint-0-1-2.md: docs/reviews/REV-008-audit-global-devblueprint-0-1-2.md
+  docs/reviews/rev-010-contre-audit-devblueprint-1-0-0.md: docs/reviews/REV-010-contre-audit-devblueprint-1-0-0.md
+  docs/guides/guide-012-premier-projet.md: docs/guides/GUIDE-012-premier-projet.md
+  docs/design/des-109-moteur-universel-de-tests.md: docs/design/DES-109-moteur-universel-de-tests.md
+  docs/design/des-110-cycle-de-d-veloppement-natif.md: docs/design/DES-110-cycle-de-d-veloppement-natif.md
+  docs/roadmap/M005/F011/M005-F011.md: docs/roadmap/M005-industrialisation-et-maintenance/F011-migration-verifiable-depuis-openspec/M005-F011.md
+  docs/roadmap/M005/F012/M005-F012.md: docs/roadmap/M005-industrialisation-et-maintenance/F012-retrait-complet-dopenspec-apres-qualification/M005-F012.md
+  docs/roadmap/M004/F010/tests/M004-F010-T003-verifications-de-larchivage-majeur-et-de-la-reparation-des-l.md: docs/roadmap/M004-automatisation-intelligente-et-audits/F010-references-documentaires-du-changelog/tests/M004-F010-T003-verifications-de-larchivage-majeur-et-de-la-reparation-des-l.md
+  docs/roadmap/M001/M001.md: docs/roadmap/M001-fondations-et-stabilisation/M001.md
+  docs/roadmap/M001/F005/archive/M001-F005-legacy-proposal-f910bfffc9032f26.md: docs/roadmap/M001-fondations-et-stabilisation/F005-qualification-des-releases-et-migration-du-verrou/archive/M001-F005-legacy-proposal-f910bfffc9032f26.md
+  docs/roadmap/M001/F006/archive/M001-F006-legacy-proposal-1b0140c243f3739a.md: docs/roadmap/M001-fondations-et-stabilisation/F006-roadmap-et-versionnement-par-generations/archive/M001-F006-legacy-proposal-1b0140c243f3739a.md
+  docs/roadmap/M004/F010/audits/M004-F010-A002-audit-de-la-navigation-et-de-la-tracabilite-publiee.md: docs/roadmap/M004-automatisation-intelligente-et-audits/F010-references-documentaires-du-changelog/audits/M004-F010-A002-audit-de-la-navigation-et-de-la-tracabilite-publiee.md
+  docs/roadmap/M004/F010/tests/M004-F010-T002-verifications-de-la-navigation-et-de-la-tracabilite-publiee.md: docs/roadmap/M004-automatisation-intelligente-et-audits/F010-references-documentaires-du-changelog/tests/M004-F010-T002-verifications-de-la-navigation-et-de-la-tracabilite-publiee.md
+  docs/roadmap/M004/F010/prompts/M004-F010-P003-navigation-markdown-et-validations-publiees.md: docs/roadmap/M004-automatisation-intelligente-et-audits/F010-references-documentaires-du-changelog/prompts/M004-F010-P003-navigation-markdown-et-validations-publiees.md
+  docs/roadmap/M004/F010/M004-F010.md: docs/roadmap/M004-automatisation-intelligente-et-audits/F010-references-documentaires-du-changelog/M004-F010.md
+  docs/roadmap/M004/F010/audits/M004-F010-A001-auto-relecture-des-references-du-changelog.md: docs/roadmap/M004-automatisation-intelligente-et-audits/F010-references-documentaires-du-changelog/audits/M004-F010-A001-auto-relecture-des-references-du-changelog.md
+  docs/roadmap/M004/F010/tests/M004-F010-T001-verifications-des-references-du-changelog.md: docs/roadmap/M004-automatisation-intelligente-et-audits/F010-references-documentaires-du-changelog/tests/M004-F010-T001-verifications-des-references-du-changelog.md
+  docs/roadmap/M002/M002.md: docs/roadmap/M002-ecosysteme-doutils-integre/M002.md
+  docs/roadmap/M005/M005.md: docs/roadmap/M005-industrialisation-et-maintenance/M005.md

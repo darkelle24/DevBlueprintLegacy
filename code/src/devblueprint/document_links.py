@@ -109,7 +109,8 @@ def protected(name, text, generated):
     except Error:
         return True  # Never rewrite unknown or invalid documentary front matter.
     return (metadata.get("status") == "archived" or metadata.get("prompt_role") == "original"
-            or metadata.get("type") in {"audit", "review", "publication", "migration_report"}
+            or metadata.get("type") in {"audit", "publication", "migration_report"}
+            or metadata.get("type") == "review" and metadata.get("status") != "draft"
             or any(key in metadata for key in ("source_sha256", "legacy_source", "git_revision")))
 
 
@@ -123,8 +124,21 @@ def discover(project, *, staged=False, index=None):
     if not staged:
         names |= reference_paths.entries(project, "--others", "--exclude-standard")
     excluded = EXCLUDED | {project.logical("artifacts").split("/", 1)[0].casefold()}
-    return {name for name in names if not reference_paths.private(name)
-            and not excluded.intersection(part.casefold() for part in PurePosixPath(name).parts)}
+    eligible = {name for name in names if not reference_paths.private(name)
+                and not excluded.intersection(part.casefold() for part in PurePosixPath(name).parts)}
+    if staged:
+        return eligible
+    directory_entries = {}
+    existing = set()
+    for name in sorted(eligible):
+        path = reference_paths.current_path(project, name)
+        if path is None or not path.is_file():
+            continue
+        if path.parent not in directory_entries:
+            directory_entries[path.parent] = {child.name for child in path.parent.iterdir()}
+        if path.name in directory_entries[path.parent]:
+            existing.add(name)
+    return existing
 
 
 def load_text(data):
@@ -218,10 +232,14 @@ class History:
 
 
 def plan(project, rows, names, *, baseline=None, subsequent=(), all_files=False, staged=False, check=False,
-         history=None, index=None, selected=None):
+         history=None, index=None, selected=None, relocated=None, selected_paths=None):
+    relocated = relocated or {}
+    old_locations = set(relocated.values())
     later = {row.old: row.new for row in subsequent if row.old and row.kind in {"D", "R"}}
     mappings = {row.old: later.get(row.new, row.new) for row in rows if row.old}
-    selected_paths = {row.old: row.new for row in rows if row.old and row.new}
+    old_spellings = {old for old, new in mappings.items() if new and new != old and new.casefold() == old.casefold()}
+    if selected_paths is None:
+        selected_paths = {row.old: row.new for row in rows if row.old and row.new}
     affected = {target for target in mappings.values() if target} | {row.new for row in rows if row.new}
     origins = {}
     moved = {row.old for row in rows if row.kind == "R"}
@@ -238,11 +256,13 @@ def plan(project, rows, names, *, baseline=None, subsequent=(), all_files=False,
     if project.path(ledger_path).is_file():
         generated.add(git_standard.policy(project).data["changelog"]["path"])
     generated.update(name for name in names if re.fullmatch(r"changelog/CHANGELOG-V[0-9]+\.md", name))
+    folders = {".", *(str(folder) for name in names for folder in PurePosixPath(name).parents)}
+    spelling = {name.casefold() for name in names | folders}
 
     @lru_cache(maxsize=None)
     def target_text(name):
         if not staged:
-            path = reference_paths.current_path(project, name)
+            path = reference_paths.current_path(project, relocated.get(name, name))
             if path is not None and path.is_file():
                 return load_text(path.read_bytes()) or ""
         elif name in names:
@@ -267,7 +287,7 @@ def plan(project, rows, names, *, baseline=None, subsequent=(), all_files=False,
         expected = selected_paths.get(old)
         if not selected or expected is None:
             return True
-        path = reference_paths.current_path(project, new)
+        path = reference_paths.current_path(project, relocated.get(new, new))
         if path is None or not path.is_file() or reference_paths.private(new):
             return False
         previous = changelog.snapshot_bytes(project.root, selected, expected)
@@ -290,10 +310,6 @@ def plan(project, rows, names, *, baseline=None, subsequent=(), all_files=False,
             return False
         return bool(original and found and original["id"] == found["id"] and original["type"] == found["type"])
 
-    folders = {"."}
-    if staged:
-        folders.update(str(folder) for name in names for folder in PurePosixPath(name).parents)
-
     @lru_cache(maxsize=None)
     def exists(name):
         if staged:
@@ -301,7 +317,14 @@ def plan(project, rows, names, *, baseline=None, subsequent=(), all_files=False,
                     or (name.startswith(TEMPLATE_DIRECTORY + "/") and name + ".jinja" in names))
         if name == ".":
             return True
-        path = reference_paths.current_path(project, name)
+        if name in old_locations and name not in relocated:
+            return False
+        if name.casefold() in spelling and name not in names and name not in folders:
+            return False
+        path = reference_paths.current_path(project, relocated.get(name, name))
+        if path is not None and name in old_spellings and path.parent.is_dir():
+            return any(entry.name == path.name and (entry.is_file() or entry.is_dir())
+                       for entry in path.parent.iterdir())
         if path is not None and (path.is_file() or path.is_dir()):
             return True
         if name.startswith(TEMPLATE_DIRECTORY + "/"):
@@ -346,7 +369,7 @@ def plan(project, rows, names, *, baseline=None, subsequent=(), all_files=False,
             continue
         if name == ledger_path:
             continue
-        path = reference_paths.current_path(project, name) if not staged else None
+        path = reference_paths.current_path(project, relocated.get(name, name)) if not staged else None
         if not staged and (path is None or not path.is_file()):
             continue
         raw = target_text(name).encode("utf-8") if staged else path.read_bytes()
@@ -360,7 +383,7 @@ def plan(project, rows, names, *, baseline=None, subsequent=(), all_files=False,
         scanned += 1
         edits = []
         immutable = protected(name, text, generated)
-        for field in reference_formats.references(text, name, affected_paths) if not is_markdown else ():
+        for field in reference_formats.references(text, name, affected_paths):
             if exists(field.value):
                 continue
             target = mappings[field.value]
@@ -421,6 +444,8 @@ def plan(project, rows, names, *, baseline=None, subsequent=(), all_files=False,
             ):
                 if all_files or target in mappings or target in affected or ref.value not in old_references(name):
                     reason = "unresolved-reference"
+            if reason and immutable:
+                reason = "protected-document"
             if reason:
                 problems.append({"source": name, "line": text.count("\n", 0, ref.start) + 1,
                                  "destination": ref.value, "code": reason,

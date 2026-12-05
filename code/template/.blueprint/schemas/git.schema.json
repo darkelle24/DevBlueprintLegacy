@@ -123,6 +123,10 @@
         "maintenance_exemption": {
           "type": "boolean"
         },
+        "session_start_after": {
+          "type": ["string", "null"],
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
         "batch_size": {
           "type": "integer",
           "minimum": 1,

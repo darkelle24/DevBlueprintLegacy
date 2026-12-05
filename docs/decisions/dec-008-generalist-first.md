@@ -29,21 +29,21 @@ La qualité et le coût restent à mesurer pour chaque configuration.
 [Présentation par l’équipe Anthropic](https://www.youtube.com/watch?v=CEvIs9y1uog)
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=713f1542e3aca1cced16315432c72d3cf58a926e9f9f86486460c4c4a554c122 -->
+<!-- blueprint:generated sha256=0c0a87de9adb5ed12738589b08e5617c4fd3b88d6a0ecf2b00517ceb4958587f -->
 
 ## Tags
 
-- [Ai Agents](../tags/ai-agents.md)
+- [ai-agents](../tags/ai-agents.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=2bdecdfa1d67f517e822082b303d27f81a079789628ec4835e3f5ea22dfac518 -->
+<!-- blueprint:generated sha256=7e474d0b2c569aac0f8aae8672a370b08f195cd4d6e33b538a1e458fff66e9f2 -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [DEC-006 — Skills-first](dec-006-skills-first.md) |
+| Associé à | [DEC-006-skills-first](DEC-006-skills-first.md) |
 
 <!-- blueprint:relations:end -->

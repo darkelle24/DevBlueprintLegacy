@@ -131,24 +131,24 @@ la collecte des versions et preuves multiplateformes pour les audits.
 Le jugement sur la pertinence de ces preuves et références reste sémantique.
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=6bb46ea1be6d8e6546d2cc67146973cfb3fd4c3b15daa6ad03b6a326c002757f -->
+<!-- blueprint:generated sha256=17444cdf125e97fa305d42d22820911ca15e4c89fa36a50b2fe588903e7cbddb -->
 
 ## Tags
 
-- [Documentation](../tags/documentation.md)
-- [Automation](../tags/automation.md)
+- [documentation](../tags/documentation.md)
+- [automation](../tags/automation.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=56f906dee605513aba6ebff029a654d0b61fe9df0616386a21bdcd8bc7e8edf4 -->
+<!-- blueprint:generated sha256=6d0df3a636c6153728cf824399e64767c05ab7b42a4caeec12e3af75f67d65f7 -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Valide | [DEC-004 — Réseau documentaire Markdown de DevBlueprint V0.1](../decisions/documentation.md) |
-| Valide | [DEC-005 — Déléguer les opérations déterministes aux outils](../decisions/deterministic-automation.md) |
-| Associé à | [GUIDE-005 — Tags, relations et navigation documentaire](../guides/documentation.md) |
+| Valide | [documentation — decisions](../decisions/documentation.md) |
+| Valide | [deterministic-automation](../decisions/deterministic-automation.md) |
+| Associé à | [documentation — guides](../guides/documentation.md) |
 
 <!-- blueprint:relations:end -->

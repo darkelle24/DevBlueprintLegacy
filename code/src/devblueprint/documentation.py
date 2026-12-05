@@ -214,8 +214,9 @@ def new(project: Project, kind: str, title: str, summary: str, *, plan: bool) ->
     prefix, folder = TYPES[kind]
     greatest = max((int(key.split("-")[1]) for key in indexed if key.startswith(prefix + "-")), default=0)
     document_id = f"{prefix}-{greatest + 1:03d}"
-    slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:60]
-    relative = f"{project.logical('documentation')}/{folder}/{document_id.lower()}-{slug or kind}.md"
+    from .prompt_records import slug
+
+    relative = f"{project.logical('documentation')}/{folder}/{document_id}-{slug(title, fallback=kind)}.md"
     path = project.path(relative)
     if path.exists():
         raise Error(f"Document already exists: {relative}")

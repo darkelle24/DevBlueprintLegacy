@@ -202,33 +202,33 @@ vérifiables et tâches restent dans la
 [proposition OpenSpec](../roadmap/archive/PROJECT-legacy-proposal-11bf5c03966f15c0.md).
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=1dd6097b4ae0fe90087133ef49f9af8c4b554f61a2194e4ec713daea274915f5 -->
+<!-- blueprint:generated sha256=cad097412442aff722a7223c0bacf8e64c4076e834be99249857313d8c87e0cd -->
 
 ## Tags
 
-- [Automation](../tags/automation.md)
-- [Ai Agents](../tags/ai-agents.md)
-- [Release](../tags/release.md)
+- [automation](../tags/automation.md)
+- [ai-agents](../tags/ai-agents.md)
+- [release](../tags/release.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=faabef276efd604ed4dd8b0c4e1741a35aa3378a06999b31664400155f6a35a9 -->
+<!-- blueprint:generated sha256=9cd79d27157a24fc6843e981fa23fefbd7d666f31cc3f27c0c66c3ffd1b87dcc -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [DES-001 — Roadmap globale de DevBlueprint](roadmap.md) |
-| Associé à | [ARC-001 — Architecture de DevBlueprint V0.1](../architecture/architecture.md) |
-| Associé à | [DEC-005 — Déléguer les opérations déterministes aux outils](../decisions/deterministic-automation.md) |
-| Associé à | [DEC-010 — Versionner DevBlueprint par générations fonctionnelles](../decisions/dec-010-versionnement-produit.md) |
-| Associé à | [M002 — M02 — Écosystème d’outils intégré](../roadmap/M002/M002.md) |
-| Associé à | [M003 — M03 — Environnement IA adaptatif](../roadmap/M003/M003.md) |
-| Associé à | [M004 — M04 — Automatisation intelligente et audits](../roadmap/M004/M004.md) |
-| Associé à | [M005 — M05 — Industrialisation et maintenance](../roadmap/M005/M005.md) |
-| Associé à | [M006 — M06 — Adoption et maturité opérationnelle](../roadmap/M006/M006.md) |
-| Associé à | [M007 — M07 — DevBlueprint Studio](../roadmap/M007/M007.md) |
-| Associé à | [M008 — M08 — Écosystème ouvert](../roadmap/M008/M008.md) |
+| Associé à | [roadmap](roadmap.md) |
+| Associé à | [architecture](../architecture/architecture.md) |
+| Associé à | [deterministic-automation](../decisions/deterministic-automation.md) |
+| Associé à | [DEC-010-versionnement-produit](../decisions/DEC-010-versionnement-produit.md) |
+| Associé à | [M002](../roadmap/M002-ecosysteme-doutils-integre/M002.md) |
+| Associé à | [M003](../roadmap/M003-environnement-ia-adaptatif/M003.md) |
+| Associé à | [M004](../roadmap/M004-automatisation-intelligente-et-audits/M004.md) |
+| Associé à | [M005](../roadmap/M005-industrialisation-et-maintenance/M005.md) |
+| Associé à | [M006](../roadmap/M006-adoption-et-maturite-operationnelle/M006.md) |
+| Associé à | [M007](../roadmap/M007-devblueprint-studio/M007.md) |
+| Associé à | [M008](../roadmap/M008-ecosysteme-ouvert/M008.md) |
 
 <!-- blueprint:relations:end -->

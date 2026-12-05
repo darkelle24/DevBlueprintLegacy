@@ -1,10 +1,12 @@
 # Messages de commit DevBlueprint
 
-Avant d’indexer les changements, exécute une fois
-`blueprint docs links repair --changed --apply`. Examine les problèmes signalés
-et ne sélectionne que les changements de ce commit. Le hook DevBlueprint
-contrôle l’index en lecture seule ; sans hook, utilise
-`blueprint docs links check --changed --staged`.
+Un agent distinct du développeur ouvre la session et contrôle les fichiers
+indexés avec `blueprint git before-commit`. Le hook DevBlueprint en vérifie
+aussi la catégorie et le périmètre. Chaque commit fonctionnel est suivi
+immédiatement du commit de changelog préparé par `blueprint git session changelog`.
+Le responsable lance `blueprint git after-commit` après le dernier couple et
+crée au besoin le commit terminal suggéré. Le supérieur examine le résultat de
+`blueprint git before-push` avant d’autoriser la publication.
 
 Examine les changements indexés, puis lis `config/git.yml` et les valeurs par défaut
 de `.blueprint/git/defaults.yml`. Utilise un Gitmoji Unicode du catalogue

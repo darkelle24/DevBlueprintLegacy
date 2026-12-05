@@ -151,7 +151,7 @@ def format_entry(project, rules, item, details, payload, current_view, *, legacy
     return entry, []
 
 
-def record(project, rules, *, input_path, commit_ref, preview, details):
+def record(project, rules, *, input_path, commit_ref, preview, details, relocate_links=True):
     try:
         payload = read_input(input_path)
     except (OSError, ValueError, UnicodeError, RecursionError):
@@ -172,6 +172,10 @@ def record(project, rules, *, input_path, commit_ref, preview, details):
             if sha not in shas:
                 return fail(issue("commit-outside-first-parent", "commit"))
             item = git.commit(root, sha)
+            from .git_sessions import technical
+
+            if technical(item) is not None:
+                return fail(issue("technical-commit-does-not-receive-an-entry", "commit"))
             if len(item.parents) > 1:
                 return fail(issue("use-merge-consolidation", "commit"))
             before = release_manager.require_ledger(project)
@@ -213,5 +217,6 @@ def record(project, rules, *, input_path, commit_ref, preview, details):
             if git.revision(root, "HEAD") != shas[-1]:
                 return fail(issue("branch-changed-retry", "commit"))
             changed = release_manager.write_views(project, rules, before, after, rendered,
-                                                  positions=index, read_version=read_version)
+                                                  positions=index, read_version=read_version,
+                                                  relocate_links=relocate_links)
             return {"ok": True, "commit": sha} | ({"changed": changed} if details else {})

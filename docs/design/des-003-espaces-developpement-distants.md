@@ -88,23 +88,23 @@ une intégration du lanceur par l'administrateur de l'hôte.
 - [Custom Apps TrueNAS](https://www.truenas.com/docs/scale/apps/installcustomappscreens/)
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=4a8374e6e4fbfeaf095c33ecf9b75f436b33ed965a2cc8cf7ba5d4ccb60eb979 -->
+<!-- blueprint:generated sha256=f7ef31ce48cdcba667811d78dfc47a4bd36ab247fd61941906188fd110f93ea0 -->
 
 ## Tags
 
-- [Automation](../tags/automation.md)
-- [Ai Agents](../tags/ai-agents.md)
+- [automation](../tags/automation.md)
+- [ai-agents](../tags/ai-agents.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=a7aedb4a989aee42842387ada260c3a6ac761ecda528d802bafd9cb7858a4272 -->
+<!-- blueprint:generated sha256=e6b7e3045c72e09d9dd3e153b951e0c6f5056c4f9f4e122fd643a4a3cfc4fedd -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [ARC-001 — Architecture de DevBlueprint V0.1](../architecture/architecture.md) |
-| Associé à | [DES-001 — Roadmap globale de DevBlueprint](roadmap.md) |
+| Associé à | [architecture](../architecture/architecture.md) |
+| Associé à | [roadmap](roadmap.md) |
 
 <!-- blueprint:relations:end -->

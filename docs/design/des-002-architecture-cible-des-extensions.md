@@ -157,27 +157,27 @@ fournissent des preuves distinctes.
   les gains de contexte, de temps ou de qualité sur des usages représentatifs.
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=f680a0206b715775e764cad6ce4bb30dc18524c3de9ed0a55b04c518d6316270 -->
+<!-- blueprint:generated sha256=d5b55387cd8dad3e4abac38d8b371a8e61c00740dd72a6e62168aa9fa0c0d26a -->
 
 ## Tags
 
-- [Automation](../tags/automation.md)
-- [Ai Agents](../tags/ai-agents.md)
-- [Documentation](../tags/documentation.md)
+- [automation](../tags/automation.md)
+- [ai-agents](../tags/ai-agents.md)
+- [documentation](../tags/documentation.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=995d61e0bc469757a74b3792e6b3da0e6beb390042e48441684ec7ac80fb25f0 -->
+<!-- blueprint:generated sha256=6a3a81282156312d3070140efb79f9206eeca2cb392aa16a15b2ca71dce6f80f -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Dépend de | [ARC-001 — Architecture de DevBlueprint V0.1](../architecture/architecture.md) |
-| Dépend de | [DEC-002 — Développer DevBlueprint sur un socle installé et versionné](../decisions/self-hosting.md) |
-| Dépend de | [DEC-004 — Réseau documentaire Markdown de DevBlueprint V0.1](../decisions/documentation.md) |
-| Dépend de | [DEC-005 — Déléguer les opérations déterministes aux outils](../decisions/deterministic-automation.md) |
-| Associé à | [REF-001 — Contrats V0.1 et extensions prévues](../reference/contracts.md) |
+| Dépend de | [architecture](../architecture/architecture.md) |
+| Dépend de | [self-hosting — decisions](../decisions/self-hosting.md) |
+| Dépend de | [documentation — decisions](../decisions/documentation.md) |
+| Dépend de | [deterministic-automation](../decisions/deterministic-automation.md) |
+| Associé à | [contracts](../reference/contracts.md) |
 
 <!-- blueprint:relations:end -->

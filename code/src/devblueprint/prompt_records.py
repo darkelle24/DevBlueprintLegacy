@@ -27,17 +27,55 @@ def canonical_or_legacy_scope(scope):
         return scope
 
 
-def folder(project, scope):
+def folder(project, scope, *, description=None, directories=None):
     base = f"{project.logical('documentation')}/roadmap"
     if scope == "PROJECT":
         return base
     owner, _, subtask = scope.partition("-ST")
-    return "/".join([base, *owner.split("-"), *(["subtasks", f"ST{subtask}"] if subtask else [])])
+    parts = owner.split("-")
+    for index, part in enumerate(parts):
+        prefix = base + "/"
+        if directories is None:
+            path = project.path(base)
+            children = [item.name for item in path.iterdir() if item.is_dir()] if path.is_dir() else []
+        else:
+            children = directories.get(base, ())
+        candidates = sorted(name for name in children if folder_id(name) == part)
+        if len(candidates) > 1 and directories is None:
+            definition = "-".join(parts[:index + 1]) + ".md"
+            candidates = [name for name in candidates
+                          if (path / name / definition).is_file() or (path / name / f"{part}.md").is_file()]
+        if len(candidates) > 1:
+            raise Error(f"Ambiguous roadmap directory for {part}: {', '.join(candidates)}")
+        name = candidates[0] if candidates else part
+        if not candidates and index == len(parts) - 1 and description is not None:
+            name = described_folder(part, description)
+        base = prefix + name
+    return f"{base}/subtasks/ST{subtask}" if subtask else base
 
 
-def slug(title):
+def folder_id(name):
+    match = re.fullmatch(r"([MF][0-9]{2,3})(?:[- ].*)?", name, re.I)
+    return match[1].upper() if match else None
+
+
+def described_folder(key, description):
+    words = slug(description, limit=None, fallback="").split("-")
+    parts = []
+    length = 0
+    for word in words[:10]:
+        if not word or length + len(word) + bool(parts) > 60:
+            break
+        parts.append(word)
+        length += len(word) + (len(parts) > 1)
+    if not parts:
+        raise Error(f"Missing short description for {key}")
+    return key + "-" + "-".join(parts)
+
+
+def slug(title, *, limit=60, fallback="prompt"):
     value = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode().lower()
-    return re.sub(r"[^a-z0-9]+", "-", value).strip("-")[:60].rstrip("-") or "prompt"
+    return re.sub(r"[^a-z0-9]+", "-", value).strip("-")[:limit].rstrip("-") or fallback
 
 
 def register(operations, action):
@@ -145,7 +183,7 @@ def execute(arguments, roadmap, indexed):
         relations = [{"type": "relates_to", "target": original_id}]
         ref, data, new = allocate(scope, ref_id, "Reference", "reference", relations)
         if new:
-            label = doc_sections.link(ref, path, f"{original_id} — {original['title']}")
+            label = doc_sections.link(ref, path)
             text = "## Relations documentaires\n\n| Relation | Document |\n| --- | --- |\n" + f"| Associé à | {label} |"
             rendered, _ = doc_sections.render("# Référence au prompt original\n", {"relations": text})
             writes.append(Change(ref, None, serialize(data, rendered.encode())))

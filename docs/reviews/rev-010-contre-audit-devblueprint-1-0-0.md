@@ -58,23 +58,23 @@ Empreinte SHA-256 du relevé · `8acb01775b42500caa2735c9e45a435f4216b5b964f0eed
 Avant et après la revue, `git diff --check` est passé. Les vérifications nouvelles portent sur le plan, l’état d’audit, les contrats et la compatibilité du verrou. Les équipes n’ont pas rejoué Linux, Docker ni les scénarios d’interruption dans ce passage.
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=72ef6c83102f6ebbb6ab8f86fdf12e610d54bc176b46ab25ef86cc7862f334e7 -->
+<!-- blueprint:generated sha256=d867f9fa9077b36ddddd0e96a0feba0ade18b1c4fac3ce7000bb76f54bd603ad -->
 
 ## Tags
 
-- [Release](../tags/release.md)
+- [release](../tags/release.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=e69e1568f0ab2e715efbf87c9e236ed658ba2ab7988afc03908c18ce5a8e4f5e -->
+<!-- blueprint:generated sha256=c155a85c7d4ae53c6b627399b66a50e379c9865cfc53acdf2a18877b2ce1490e -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [REV-009 — Audit de clôture V0.1 et passage vers V0.2.0](rev-009-audit-de-cloture-v0-1-et-passage-vers-v0-2-0.md) |
-| Associé à | [M001 — M01 — Fondations et stabilisation](../roadmap/M001/M001.md) |
-| Associé à | [DEC-010 — Versionner DevBlueprint par générations fonctionnelles](../decisions/dec-010-versionnement-produit.md) |
+| Associé à | [REV-009-audit-de-cloture-v0-1-et-passage-vers-v0-2-0](REV-009-audit-de-cloture-v0-1-et-passage-vers-v0-2-0.md) |
+| Associé à | [M001](../roadmap/M001-fondations-et-stabilisation/M001.md) |
+| Associé à | [DEC-010-versionnement-produit](../decisions/DEC-010-versionnement-produit.md) |
 
 <!-- blueprint:relations:end -->

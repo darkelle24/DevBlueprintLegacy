@@ -511,7 +511,8 @@ def event_sha(value: object, *, allow_null: bool = False) -> str | None:
 
 
 def acceptable_coverage(report: dict, rules: Policy) -> bool:
-    if any(report["structured"] or issue["code"] == "maintenance-altered-history" for issue in report["issues"]):
+    if any(report["structured"] or issue["code"] in {"maintenance-altered-history", "invalid-technical-commit"}
+           for issue in report["issues"]):
         return False
     return report["ok"] or not rules.data["changelog"]["blocking_push"]
 
@@ -580,6 +581,11 @@ def analyze_event(project: Project, rules: Policy, event: dict, *, event_name: s
         shas = sequence[start:]
     messages = validate_items(root, rules, shas)
     report["branch"] = ref.removeprefix("refs/heads/")
+    from .git_sessions import session_issues
+
+    if report["ok"] and (problems := session_issues(project, rules, head)):
+        report["ok"] = False
+        report["issues"].extend(problems)
     ok = messages["ok"] and (report["ok"] if timeline else acceptable_coverage(report, rules))
     return {"ok": ok, "status": "complete" if report["ok"] else "changelog-incomplete", "event": "push",
             "commits": messages, "coverage": report, "before": before, "after": head}, changelog.prompt(project, rules, report)

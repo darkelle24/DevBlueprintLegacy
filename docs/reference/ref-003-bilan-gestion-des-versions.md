@@ -102,26 +102,26 @@ Les futurs commits de cette implémentation seront associés à leurs SHA lors
 du rattrapage avant intégration sur `main`.
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=0af79dd87bb8067b0b43c962dd7daf7af2d1bb0e61fdb0220f835a2306828fa5 -->
+<!-- blueprint:generated sha256=02cb5c8845f0643e5f8379fd502214d4c2355f07e5aa7cc7bbf8b6c66c75ceaf -->
 
 ## Tags
 
-- [Release](../tags/release.md)
-- [Changelog](../tags/changelog.md)
-- [Git](../tags/git.md)
+- [release](../tags/release.md)
+- [changelog](../tags/changelog.md)
+- [git](../tags/git.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=9cab228714599ccfc0df8c5c8cca410560f4386bd954b1438c9ed12b573bd0b4 -->
+<!-- blueprint:generated sha256=7364046fd40bf4d046f3225e16c8386a8dff25cd5d8b0380e092791be9539bd5 -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [GUIDE-010 — Gestion des versions, du changelog et des releases](../guides/guide-010-gestion-des-versions.md) |
-| Associé à | [REF-002 — État et clôture de la V0.1](ref-002-cloture-de-la-v0-1.md) |
-| Associé à | [DES-001 — Roadmap globale de DevBlueprint](../design/roadmap.md) |
-| Associé à | [DEC-003 — Standard Git Gitmoji et changelog de premier parent](../decisions/git-standard.md) |
+| Associé à | [GUIDE-010-gestion-des-versions](../guides/GUIDE-010-gestion-des-versions.md) |
+| Associé à | [REF-002-cloture-de-la-v0-1](REF-002-cloture-de-la-v0-1.md) |
+| Associé à | [roadmap](../design/roadmap.md) |
+| Associé à | [git-standard — decisions](../decisions/git-standard.md) |
 
 <!-- blueprint:relations:end -->

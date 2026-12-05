@@ -37,12 +37,12 @@ du candidat en 0.1.1 et la compatibilité avec les anciens chemins sont les
 choix d'implémentation retenus.
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=fd48e51a6960fbea0679b649646c96e0af616c37803eba4e970d48cbfc9b48b0 -->
+<!-- blueprint:generated sha256=f3ac38cb28f597ac2711571dcc306d0275bb446cda8e7e01d1567af5774a3c55 -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [DEC-001 — Choix techniques de la V0.1](decisions.md) |
+| Associé à | [decisions](decisions.md) |
 
 <!-- blueprint:relations:end -->

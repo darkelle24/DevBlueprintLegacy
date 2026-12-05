@@ -117,23 +117,23 @@ Pour la suite complète, définir `DEVBLUEPRINT_TEST_NETWORK=1` et
 `python -m pytest`. Les tests de hook nécessitent un shell Git fonctionnel.
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=e3d6d85a403baa07a01209439421e74d61464fffefd718ccc4b1c8f06751d096 -->
+<!-- blueprint:generated sha256=16ca52d9377c389d2c8e870acf5ad029694908b4e5c1816555e20563c8f61f07 -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Valide | [DEC-003 — Standard Git Gitmoji et changelog de premier parent](../decisions/git-standard.md) |
+| Valide | [git-standard — decisions](../decisions/git-standard.md) |
 
 <!-- blueprint:relations:end -->
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=c7cc08b12ff6b2adb32ec784e2d76b9a79846f80157921db96ee57357fb10e40 -->
+<!-- blueprint:generated sha256=67a046917362aaf2d8256ca6793033400407a05fa9856c5766595c97e9208b1f -->
 
 ## Tags
 
-- [Git](../tags/git.md)
-- [Changelog](../tags/changelog.md)
-- [Release](../tags/release.md)
+- [git](../tags/git.md)
+- [changelog](../tags/changelog.md)
+- [release](../tags/release.md)
 
 <!-- blueprint:tags:end -->

@@ -13,12 +13,13 @@ Ouvrez seulement les chemins nécessaires.
 
 ## Réparer les références
 
-Avant un commit, lancez une fois `blueprint docs links repair --changed --apply`,
-avant de choisir ce qui sera indexé. Ne relancez pas cette commande après chaque
-déplacement. Si le changement est déjà commité, utilisez `--commit HEAD`
-ou `--commit <SHA>` à la place de `--changed`, sans réécrire Git. Réservez
-`--all` aux audits ou aux liens dont le commit d’origine est inconnu.
-Ne devinez pas une destination : examinez uniquement les références signalées.
+Dans une session Git, `blueprint git after-commit` applique les réparations
+en fin de session. Pour une réparation manuelle ciblée, utilisez
+`blueprint docs links repair --changed --apply`, `--commit HEAD` ou
+`--commit <SHA>`. Les modes `--move`, `--delete` et `--batch` traitent les
+opérations explicites. `--all` convient aux audits et aux recherches historiques.
+Utilisez `blueprint docs naming repair --all --dry-run` avant d’appliquer
+une normalisation générale. Les références suivent les noms corrigés.
 
 Créez une page avec `blueprint doc new <type> <titre> --summary <résumé>`.
 Choisissez des tags existants et déclarez les relations YAML par ID.

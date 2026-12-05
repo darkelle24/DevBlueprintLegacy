@@ -287,6 +287,8 @@ def display_entry(entry: dict, *, level: int | None) -> str:
                 depth = level - len(match[1])
             heading = max(level, len(match[1]) + depth)
             line = "#" * heading + match[2] if heading <= 6 else f"**{match[2].strip()}**"
+        elif level and fence is None and line == "**BREAKING CHANGE**":
+            line = "💥 **BREAKING CHANGE**"
         rendered.append(line)
     return "\n".join([*rendered, *disclosure_lines(entry)])
 

@@ -45,22 +45,22 @@ Avant l’implémentation, enregistrez la demande originale avec
 [instructions de la roadmap](../../.blueprint/instructions/roadmap.md).
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=713f1542e3aca1cced16315432c72d3cf58a926e9f9f86486460c4c4a554c122 -->
+<!-- blueprint:generated sha256=0c0a87de9adb5ed12738589b08e5617c4fd3b88d6a0ecf2b00517ceb4958587f -->
 
 ## Tags
 
-- [Ai Agents](../tags/ai-agents.md)
+- [ai-agents](../tags/ai-agents.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=8ba5e74a023b2bd37e00c13e82f9c6ea6065a76697551ead3bdaf0031eb034fd -->
+<!-- blueprint:generated sha256=4cdf681a1fddf331c08991d0a5d29f29ae42aea5d52a8a2851d887960f5b3e0e -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [DEC-006 — Skills-first](../decisions/dec-006-skills-first.md) |
-| Associé à | [DEC-007 — Reuse-first](../decisions/dec-007-reuse-first.md) |
+| Associé à | [DEC-006-skills-first](../decisions/DEC-006-skills-first.md) |
+| Associé à | [DEC-007-reuse-first](../decisions/DEC-007-reuse-first.md) |
 
 <!-- blueprint:relations:end -->

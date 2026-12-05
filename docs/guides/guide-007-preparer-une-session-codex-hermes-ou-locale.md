@@ -81,22 +81,22 @@ de changelog et de développement limité. Mesurer les tokens et coûts depuis
 le runtime lorsqu’ils sont disponibles.
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=713f1542e3aca1cced16315432c72d3cf58a926e9f9f86486460c4c4a554c122 -->
+<!-- blueprint:generated sha256=0c0a87de9adb5ed12738589b08e5617c4fd3b88d6a0ecf2b00517ceb4958587f -->
 
 ## Tags
 
-- [Ai Agents](../tags/ai-agents.md)
+- [ai-agents](../tags/ai-agents.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=edb243ea577c0e1ec7bbc62d01119e14fac5f041a88be3c4e4d097e3943fbfff -->
+<!-- blueprint:generated sha256=8ecd68b1a1d32d3deefe606d1b57f1677f6dafe980cf636d275bb12789d6a71f -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [DEC-008 — Generalist-first](../decisions/dec-008-generalist-first.md) |
-| Associé à | [DEC-009 — Capability-adaptive](../decisions/dec-009-capability-adaptive.md) |
+| Associé à | [DEC-008-generalist-first](../decisions/DEC-008-generalist-first.md) |
+| Associé à | [DEC-009-capability-adaptive](../decisions/DEC-009-capability-adaptive.md) |
 
 <!-- blueprint:relations:end -->

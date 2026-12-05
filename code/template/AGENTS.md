@@ -10,8 +10,10 @@ Lisez `project.yml`. Trouvez les Skills avec `blueprint skill list`.
 
 Préservez les fichiers, secrets et autorisations. Revoyez le plan avant
 `blueprint update`. Avant un commit, lisez la [convention Git](.blueprint/instructions/git/commit.md).
-Terminez le lot de changements, puis lancez `blueprint docs links repair --changed --apply`
-avant de préparer l’index Git.
+
+L’agent développeur transmet ses modifications, ses tests et sa documentation.
+Un agent distinct réalise les commits demandés, puis lance la maintenance une
+seule fois à la fin de la session. Le supérieur autorise le push.
 
 Sous Windows, utilisez PowerShell et Docker Desktop pour Linux ou l’isolation.
 N’invoquez jamais WSL dans la sandbox. Suivez les

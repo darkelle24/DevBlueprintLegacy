@@ -38,6 +38,7 @@ blueprint git validate --base SHA_AVANT --head SHA_APRES
 blueprint git hooks install --plan
 blueprint git hooks install
 blueprint git hooks uninstall
+blueprint git hooks install --pre-push
 ~~~
 
 Ajoutez `--conventional` pour exporter sans préfixe Gitmoji. Activez la
@@ -47,10 +48,55 @@ ou `core.hooksPath`, insérez
 Les worktrees partagent leur répertoire Git d'administration. Une option de
 nettoyage ponctuelle de Git reste soumise au contrôle CI du message final.
 
+## Sessions de commit
+
+L’agent développeur transmet ses changements et ses preuves. Un agent distinct
+ouvre la session et sélectionne chaque lot Git. La session mémorise sa borne
+initiale, sa branche et le nombre prévu de commits fonctionnels dans les
+métadonnées Git locales du worktree.
+
+1. Utilisez `blueprint git session start --count N`.
+2. Pour chaque lot, sélectionnez ses fichiers puis lancez
+   `blueprint git before-commit --message-file message.txt`. Créez le commit
+   fonctionnel, puis appelez `blueprint git session changelog --input changement.json`.
+   Créez immédiatement le commit de changelog avec les chemins et le message
+   fournis. Pour un merge, la commande utilise la consolidation existante
+   avec `blueprint git session changelog`.
+3. Lancez `blueprint git after-commit` après le dernier couple de commits.
+   La CLI cible un commit fonctionnel ou parcourt le dépôt pour plusieurs.
+   Elle prépare la maintenance dans une copie temporaire de l’état Git puis
+   reporte uniquement les modifications dérivées. Créez le commit terminal
+   si le rapport indique `maintenance-required`.
+4. Lancez `blueprint git before-push` et transmettez les SHA au supérieur pour
+   examen et autorisation. La commande contrôle l’état commité.
+
+`blueprint git session status` retrouve le lot en cours.
+`blueprint git session finish` est un alias de fin de session.
+Utilisez `blueprint git after-commit --dry-run` pour prévisualiser et
+`--verbose` pour afficher le détail. Après une interruption, reprenez à
+l’étape indiquée dans l’état de session. Le changelog continu doit être adopté
+au préalable pour générer les entrées par session.
+
+Pour les renommages de casse, retirez les chemins du champ `index_removals`
+avec `git update-index --force-remove --`, puis indexez leurs nouvelles
+graphies avec `git -c core.ignorecase=false add --`.
+
+Pour rendre les sessions obligatoires dans l’historique publié, configurez
+`changelog.session_start_after` dans `config/git.yml` avec le SHA complet
+du dernier commit historique sur la branche d’adoption. Les règles de
+couverture historiques restent applicables jusqu’à cette borne.
+
+Si une réorganisation de commits existants est demandée, vérifiez d’abord
+leurs références distantes et les branches locales qui les utilisent. Pour des
+commits exclusivement locaux, conservez une branche de sauvegarde et vérifiez
+l’index et le worktree avant la réorganisation. Les nouveaux commits
+fonctionnels obtiennent de nouvelles associations de changelog et une
+maintenance de fin de session sur leurs SHA réels.
+
 ## Rattrapage, revue et traçabilité
 
 Si votre projet génère `CHANGELOG.md` à partir de `releases.yml`, suivez le
-[parcours du registre structuré](guide-010-gestion-des-versions.md#source-structurée-et-rattrapage)
+[parcours du registre structuré](GUIDE-010-gestion-des-versions.md#source-structurée-et-rattrapage)
 pour mettre à jour le journal. Les exemples d’édition du Markdown ci-dessous
 concernent le mode sans registre.
 
@@ -300,23 +346,23 @@ la branche principale. Le workflow manuel `release-check.yml` produit le
 rapport de préparation avec des attestations explicites de l'opérateur.
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=e7f0d6734eee6a4775a3279fe6b70df50c5874e0c22d79dcd2feac4604348b08 -->
+<!-- blueprint:generated sha256=7b4767e4c797648c1f64de2e3f975cba189248c18148af2e3bd046ce8142f5d5 -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [DEC-003 — Standard Git Gitmoji et changelog de premier parent](../decisions/git-standard.md) |
+| Associé à | [git-standard — decisions](../decisions/git-standard.md) |
 
 <!-- blueprint:relations:end -->
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=c7cc08b12ff6b2adb32ec784e2d76b9a79846f80157921db96ee57357fb10e40 -->
+<!-- blueprint:generated sha256=67a046917362aaf2d8256ca6793033400407a05fa9856c5766595c97e9208b1f -->
 
 ## Tags
 
-- [Git](../tags/git.md)
-- [Changelog](../tags/changelog.md)
-- [Release](../tags/release.md)
+- [git](../tags/git.md)
+- [changelog](../tags/changelog.md)
+- [release](../tags/release.md)
 
 <!-- blueprint:tags:end -->

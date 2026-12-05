@@ -296,7 +296,7 @@ def merge_content_differences(project, rules, item):
     return [path.decode("utf-8", errors="replace") for path in sorted(unexplained)]
 
 
-def consolidate(project, rules, *, source=None, target=None, commit=None, apply=False):
+def consolidate(project, rules, *, source=None, target=None, commit=None, apply=False, relocate_links=True):
     root = project.root
     git.require_full_history(root)
     if commit and (source or target) or not commit and (not source or not target or apply):
@@ -353,10 +353,11 @@ def consolidate(project, rules, *, source=None, target=None, commit=None, apply=
         text = ledger.render_history(project, rules, result, index)
         views, locations = changelog_archives.render(project, rules, result, index, text)
         path = rules.data["changelog"]["path"]
-        pending = changelog_archives.pending(project, path, views, locations)
+        pending = changelog_archives.pending(project, path, views, locations, relocate_links=relocate_links)
         would_change = result != before or bool(pending)
         if apply:
             if release_manager.sequence(project, rules, worktree=True) != shas:
                 raise Error("The target changed during consolidation; retry")
-            report["changed"] = release_manager.write_views(project, rules, before, result, text, positions=index)
+            report["changed"] = release_manager.write_views(project, rules, before, result, text, positions=index,
+                                                            relocate_links=relocate_links)
         return report | {"entry": merged, "would_change": would_change, "markdown": views[path] if not apply else None}

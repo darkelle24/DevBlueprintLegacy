@@ -28,8 +28,11 @@ et retourne les preuves récentes sans lire tout le dépôt.
 
 ## Définitions, rapports et liens
 
-Les chemins des définitions sont `M001/M001.md`, `M001/F002/M001-F002.md`
-et `M001/F002/subtasks/ST001/M001-F002-ST001.md`. Créez une définition
+Les dossiers des jalons et fonctionnalités portent un identifiant suivi d’une
+description, par exemple `M001-socle/F002-reparation-des-liens/M001-F002.md`.
+La CLI dérive la description du titre ou utilise `--short-description`.
+Les descriptions comptent dix mots au maximum. Les sous-tâches conservent
+leur dossier `subtasks/ST001`. Créez une définition
 avec `blueprint roadmap add milestone|feature|subtask --title ... --objective ...
 --criterion ... --apply`, et indiquez `--parent` lorsque nécessaire.
 Les premiers identifiants disponibles au-delà des numéros existants sont attribués

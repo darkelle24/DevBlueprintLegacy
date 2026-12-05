@@ -28,21 +28,21 @@ Markdown. Lychee vérifie les destinations. Le moteur documentaire résout les
 identifiants, construit les relations et génère les liens.
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=e609fffa1a45ff0c0308b35ce905ff1f83833f28a3c94333c001b2c871c3689e -->
+<!-- blueprint:generated sha256=cffdf4f475e9bff3ca5cfbba27bddda5ad18748dafb8a984d9afb247995edc7f -->
 
 ## Tags
 
-- [Automation](../tags/automation.md)
+- [automation](../tags/automation.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=407347f420050d35d7f9bc617bc8a4867147383b574047266840f81ef00e7563 -->
+<!-- blueprint:generated sha256=a5c271b6bfd2ee0978c71f5aa6f98183d8fb2f2044b16807df9756e2e5472467 -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [DEC-005 — Déléguer les opérations déterministes aux outils](deterministic-automation.md) |
+| Associé à | [deterministic-automation](deterministic-automation.md) |
 
 <!-- blueprint:relations:end -->

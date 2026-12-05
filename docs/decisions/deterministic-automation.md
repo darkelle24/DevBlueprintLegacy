@@ -61,23 +61,23 @@ version envisagée. Une opération exceptionnelle peut rester traitée avec
 l’outil standard.
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=4a8374e6e4fbfeaf095c33ecf9b75f436b33ed965a2cc8cf7ba5d4ccb60eb979 -->
+<!-- blueprint:generated sha256=f7ef31ce48cdcba667811d78dfc47a4bd36ab247fd61941906188fd110f93ea0 -->
 
 ## Tags
 
-- [Automation](../tags/automation.md)
-- [Ai Agents](../tags/ai-agents.md)
+- [automation](../tags/automation.md)
+- [ai-agents](../tags/ai-agents.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=e3be8b71d166723428d9f92d0c95d28201c266e4cc71437de216074e2af0e129 -->
+<!-- blueprint:generated sha256=5a3553fd24d2806a292690f273de797cf19bd383785ae1bb11e7e58ef4a7e836 -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [DEC-001 — Choix techniques de la V0.1](decisions.md) |
-| Associé à | [DEC-004 — Réseau documentaire Markdown de DevBlueprint V0.1](documentation.md) |
+| Associé à | [decisions](decisions.md) |
+| Associé à | [documentation — decisions](documentation.md) |
 
 <!-- blueprint:relations:end -->

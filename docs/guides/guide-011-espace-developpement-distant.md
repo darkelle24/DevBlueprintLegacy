@@ -220,22 +220,22 @@ et qu'une seconde session simultanée échoue. Relevez les versions de Windows,
 Linux, Docker et des clients ainsi que la version TrueNAS lorsque pertinente.
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=4a8374e6e4fbfeaf095c33ecf9b75f436b33ed965a2cc8cf7ba5d4ccb60eb979 -->
+<!-- blueprint:generated sha256=f7ef31ce48cdcba667811d78dfc47a4bd36ab247fd61941906188fd110f93ea0 -->
 
 ## Tags
 
-- [Automation](../tags/automation.md)
-- [Ai Agents](../tags/ai-agents.md)
+- [automation](../tags/automation.md)
+- [ai-agents](../tags/ai-agents.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=e068e22a0cfe5c55689b8e4e72bc05ac93f45b201a8347fcc534b62e2f429892 -->
+<!-- blueprint:generated sha256=460ea68b3840f89b4f699e4f7758802d6064c0c1e54ed15dd46d7ea64f00d712 -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [DES-003 — Espaces de développement distants](../design/des-003-espaces-developpement-distants.md) |
+| Associé à | [DES-003-espaces-developpement-distants](../design/DES-003-espaces-developpement-distants.md) |
 
 <!-- blueprint:relations:end -->

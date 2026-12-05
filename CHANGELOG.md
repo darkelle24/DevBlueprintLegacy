@@ -35,7 +35,7 @@ Archive earlier major changelog generations and maintain project references thro
 
 **🧪 Tests et rapports de tests :**
 
-- [M004-F010-T003-verifications-de-larchivage-majeur-et-de-la-reparation-des-l](<docs/roadmap/M004/F010/tests/M004-F010-T003-verifications-de-larchivage-majeur-et-de-la-reparation-des-l.md>)
+- [M004-F010-T003-verifications-de-larchivage-majeur-et-de-la-reparation-des-l](<docs/roadmap/M004-automatisation-intelligente-et-audits/F010-references-documentaires-du-changelog/tests/M004-F010-T003-verifications-de-larchivage-majeur-et-de-la-reparation-des-l.md>)
 
 **📚 Documentation :**
 
@@ -76,7 +76,7 @@ Adopte une roadmap documentaire canonique et retire OpenSpec après archivage v�
 
 ### Compatibilité et migration
 
-**BREAKING CHANGE**
+💥 **BREAKING CHANGE**
 
 > Les commandes DevBlueprint dédiées au module OpenSpec sont retirées. Les consultations et les vérifications de publication continuent à résoudre les anciens identifiants de roadmap.
 > Prévisualiser la migration de structure et le retrait des sources. Le plan Copier annonce les archives à créer et le commit de sauvegarde. Les projets qui gèrent OpenSpec séparément utilisent la migration explicite.
@@ -85,12 +85,12 @@ Adopte une roadmap documentaire canonique et retire OpenSpec après archivage v�
 
 **🚀 Fonctionnalités :**
 
-- [M005-F011](<docs/roadmap/M005/F011/M005-F011.md>)
-- [M005-F012](<docs/roadmap/M005/F012/M005-F012.md>)
+- [M005-F011](<docs/roadmap/M005-industrialisation-et-maintenance/F011-migration-verifiable-depuis-openspec/M005-F011.md>)
+- [M005-F012](<docs/roadmap/M005-industrialisation-et-maintenance/F012-retrait-complet-dopenspec-apres-qualification/M005-F012.md>)
 
 **🏗️ Conception et architecture :**
 
-- [des-110-cycle-de-d-veloppement-natif](<docs/design/des-110-cycle-de-d-veloppement-natif.md>)
+- [DES-110-cycle-de-d-veloppement-natif](<docs/design/DES-110-cycle-de-d-veloppement-natif.md>)
 
 **📚 Documentation :**
 
@@ -124,15 +124,15 @@ Normalise la navigation du journal et rattache aux publications les jalons et fo
 
 **💬 Prompts et demandes :**
 
-- [M004-F010-P003-navigation-markdown-et-validations-publiees](<docs/roadmap/M004/F010/prompts/M004-F010-P003-navigation-markdown-et-validations-publiees.md>)
+- [M004-F010-P003-navigation-markdown-et-validations-publiees](<docs/roadmap/M004-automatisation-intelligente-et-audits/F010-references-documentaires-du-changelog/prompts/M004-F010-P003-navigation-markdown-et-validations-publiees.md>)
 
 **🔍 Audits et revues :**
 
-- [M004-F010-A002-audit-de-la-navigation-et-de-la-tracabilite-publiee](<docs/roadmap/M004/F010/audits/M004-F010-A002-audit-de-la-navigation-et-de-la-tracabilite-publiee.md>)
+- [M004-F010-A002-audit-de-la-navigation-et-de-la-tracabilite-publiee](<docs/roadmap/M004-automatisation-intelligente-et-audits/F010-references-documentaires-du-changelog/audits/M004-F010-A002-audit-de-la-navigation-et-de-la-tracabilite-publiee.md>)
 
 **🧪 Tests et rapports de tests :**
 
-- [M004-F010-T002-verifications-de-la-navigation-et-de-la-tracabilite-publiee](<docs/roadmap/M004/F010/tests/M004-F010-T002-verifications-de-la-navigation-et-de-la-tracabilite-publiee.md>)
+- [M004-F010-T002-verifications-de-la-navigation-et-de-la-tracabilite-publiee](<docs/roadmap/M004-automatisation-intelligente-et-audits/F010-references-documentaires-du-changelog/tests/M004-F010-T002-verifications-de-la-navigation-et-de-la-tracabilite-publiee.md>)
 
 <!-- blueprint:commit b449df5aa03d275a5498b31679d673b74e61e58a -->
 ## ✨ feat(changelog): classer et migrer les références documentaires
@@ -161,15 +161,15 @@ Classe les liens documentaires du changelog et fournit une migration reproductib
 
 **🚀 Fonctionnalités :**
 
-- [M004-F010](<docs/roadmap/M004/F010/M004-F010.md>)
+- [M004-F010](<docs/roadmap/M004-automatisation-intelligente-et-audits/F010-references-documentaires-du-changelog/M004-F010.md>)
 
 **🔍 Audits et revues :**
 
-- [M004-F010-A001-auto-relecture-des-references-du-changelog](<docs/roadmap/M004/F010/audits/M004-F010-A001-auto-relecture-des-references-du-changelog.md>)
+- [M004-F010-A001-auto-relecture-des-references-du-changelog](<docs/roadmap/M004-automatisation-intelligente-et-audits/F010-references-documentaires-du-changelog/audits/M004-F010-A001-auto-relecture-des-references-du-changelog.md>)
 
 **🧪 Tests et rapports de tests :**
 
-- [M004-F010-T001-verifications-des-references-du-changelog](<docs/roadmap/M004/F010/tests/M004-F010-T001-verifications-des-references-du-changelog.md>)
+- [M004-F010-T001-verifications-des-references-du-changelog](<docs/roadmap/M004-automatisation-intelligente-et-audits/F010-references-documentaires-du-changelog/tests/M004-F010-T001-verifications-des-references-du-changelog.md>)
 
 **📚 Documentation :**
 
@@ -203,8 +203,8 @@ Structure les documents du cycle natif dans la roadmap et prépare le retrait pr
 
 **🎯 Jalons :**
 
-- [M002](<docs/roadmap/M002/M002.md>)
-- [M005](<docs/roadmap/M005/M005.md>)
+- [M002](<docs/roadmap/M002-ecosysteme-doutils-integre/M002.md>)
+- [M005](<docs/roadmap/M005-industrialisation-et-maintenance/M005.md>)
 
 **🧪 Tests et rapports de tests :**
 
@@ -212,7 +212,7 @@ Structure les documents du cycle natif dans la roadmap et prépare le retrait pr
 
 **🏗️ Conception et architecture :**
 
-- [des-110-cycle-de-d-veloppement-natif](<docs/design/des-110-cycle-de-d-veloppement-natif.md>)
+- [DES-110-cycle-de-d-veloppement-natif](<docs/design/DES-110-cycle-de-d-veloppement-natif.md>)
 
 <!-- blueprint:commit ed410df9ff42908fb973d921c9b0035b6ad8d901 -->
 ## ✨ feat(roadmap): introduire le contexte natif de développement
@@ -240,7 +240,7 @@ La roadmap prépare le cycle de développement natif et la CLI fournit un premie
 
 **🏗️ Conception et architecture :**
 
-- [des-110-cycle-de-d-veloppement-natif](<docs/design/des-110-cycle-de-d-veloppement-natif.md>)
+- [DES-110-cycle-de-d-veloppement-natif](<docs/design/DES-110-cycle-de-d-veloppement-natif.md>)
 
 <!-- blueprint:commit bfb30d565b6490984d5fe0fd41015cbfb9b7123b -->
 ## 📝 docs(roadmap): planifier le moteur universel de tests
@@ -261,7 +261,7 @@ La roadmap planifie un moteur universel de tests sans modifier le périmètre M0
 
 **🏗️ Conception et architecture :**
 
-- [des-109-moteur-universel-de-tests](<docs/design/des-109-moteur-universel-de-tests.md>)
+- [DES-109-moteur-universel-de-tests](<docs/design/DES-109-moteur-universel-de-tests.md>)
 
 **📋 Spécifications :**
 
@@ -295,7 +295,7 @@ Le journal continu se renseigne depuis un JSON sémantique et relie les versions
 
 **📋 Spécifications :**
 
-- [M001-F006-legacy-spec-9e938066ff53e653](<docs/roadmap/M001/F006/archive/M001-F006-legacy-spec-9e938066ff53e653.md>)
+- [M001-F006-legacy-spec-9e938066ff53e653](<docs/roadmap/M001-fondations-et-stabilisation/F006-roadmap-et-versionnement-par-generations/archive/M001-F006-legacy-spec-9e938066ff53e653.md>)
 
 **📚 Documentation :**
 
@@ -353,7 +353,7 @@ attribuer de qualification ni de publication.
 
 **📚 Documentation :**
 
-- [Guide de gestion des versions](docs/guides/guide-010-gestion-des-versions.md)
+- [Guide de gestion des versions](<docs/guides/GUIDE-010-gestion-des-versions.md>)
 
 <!-- blueprint:commit 53ff4cf205411fd71b059801669c25e81b029d9c -->
 ## 📝 docs(guides): Améliorer le parcours de démarrage
@@ -381,7 +381,7 @@ Sujet Git d’origine : `📖 docs(guides): améliorer le parcours de démarrage
 **📚 Documentation :**
 
 - [Tutoriel documentaire](docs/guides/documentation.md#ajouter-et-relier-un-document)
-- [Guide du premier projet](docs/guides/guide-012-premier-projet.md)
+- [Guide du premier projet](<docs/guides/GUIDE-012-premier-projet.md>)
 
 <!-- blueprint:commit 845a2c783c221909301ac91832d233e19940da7e -->
 ## 📝 docs(migration): Rattacher la preuve de reprise à main
@@ -471,7 +471,7 @@ REV-010 conserve le verdict bloqué de la revue du candidat et ses preuves.
 
 **🔍 Audits et revues :**
 
-- [Contre-audit REV-010](docs/reviews/rev-010-contre-audit-devblueprint-1-0-0.md)
+- [Contre-audit REV-010](<docs/reviews/REV-010-contre-audit-devblueprint-1-0-0.md>)
 
 <!-- blueprint:commit 2d6387e9875b742f630fb89bfccc395da5c376c1 -->
 ---

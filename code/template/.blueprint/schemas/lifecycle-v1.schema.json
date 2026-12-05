@@ -55,6 +55,8 @@
         "byte_length": {"$ref": "#/$defs/count"}, "mapped_title": {"$ref": "#/$defs/text"}}}
   },
   "allOf": [
+    {"if": {"properties": {"type": {"enum": ["milestone", "feature"]}}},
+     "then": {"properties": {"short_description": {"$ref": "#/$defs/text"}}}},
     {"if": {"not": {"anyOf": [{"required": ["planning"]}, {"required": ["legacy_source"]}]}},
      "then": {"required": ["created_on"]}},
     {"if": {"properties": {"type": {"enum": ["milestone", "feature"]}}},

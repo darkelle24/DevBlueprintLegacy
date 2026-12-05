@@ -106,6 +106,20 @@
       "minItems": 1,
       "uniqueItems": true
     },
+    "maintenance": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["action", "modes"],
+        "additionalProperties": false,
+        "properties": {
+          "action": {"enum": ["format", "validate"]},
+          "modes": {"type": "array", "items": {"enum": ["targeted", "global"]}, "minItems": 1, "uniqueItems": true},
+          "required": {"type": "boolean"}
+        }
+      }
+    },
     "configuration": {
       "type": "object",
       "properties": {

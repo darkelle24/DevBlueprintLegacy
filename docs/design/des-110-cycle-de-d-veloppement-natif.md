@@ -160,31 +160,58 @@ publication. Restent à qualifier le format des événements et preuves, la port
 du registre d’alias et les règles de réconciliation concurrente. Le plan ne
 modifie ni les cibles de publication ni le périmètre de M01.
 
+## Nommage documentaire et maintenance de session
+
+L’identifiant canonique reste dans les métadonnées et le nom du document
+principal. Les dossiers de jalons et de fonctionnalités ajoutent une
+description stable. Le résolveur accepte les chemins historiques et les noms
+descriptifs, y compris dans les instantanés Git.
+
+Le nommage fournit au moteur de liens une correspondance des chemins finaux.
+Le moteur ajuste les références reconnues et laisse les sources historiques
+verbatim intactes. Le réseau documentaire régénère les sections dont il
+vérifie l’empreinte. Les liens générés utilisent le nom du fichier et un
+fragment de chemin lorsqu’il faut distinguer des homonymes. Le changelog
+conserve ses entrées canoniques et utilise ses redirections vérifiées pour
+produire les vues courantes.
+
+L’agent responsable ouvre une session locale au worktree lorsque des commits
+sont demandés. Il associe un changelog à chaque commit fonctionnel puis
+prépare la maintenance du lot. La préparation utilise une copie de l’état
+commité. Seuls les fichiers dérivés validés sont reportés dans le worktree.
+La qualification finale examine l’historique, les associations, les vues
+générées et le contenu du commit terminal.
+
+Un module déclare ses opérations de maintenance dans son manifeste
+`maintenance`. Chaque opération indique son action, ses modes et son
+caractère obligatoire. Les adaptateurs existants exécutent les opérations
+activées dans la copie de qualification.
+
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=1dd6097b4ae0fe90087133ef49f9af8c4b554f61a2194e4ec713daea274915f5 -->
+<!-- blueprint:generated sha256=cad097412442aff722a7223c0bacf8e64c4076e834be99249857313d8c87e0cd -->
 
 ## Tags
 
-- [Automation](../tags/automation.md)
-- [Ai Agents](../tags/ai-agents.md)
-- [Release](../tags/release.md)
+- [automation](../tags/automation.md)
+- [ai-agents](../tags/ai-agents.md)
+- [release](../tags/release.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=82b557531890d47bfa38c0c80b5b3b191ed5afc7e53bc293759eb249868e863e -->
+<!-- blueprint:generated sha256=569404450e9c24a6be45ec12c3b27800f63cddc87a332e8a708128b123aed6ae -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [DES-001 — Roadmap globale de DevBlueprint](roadmap.md) |
-| Associé à | [DES-109 — Moteur universel de tests](des-109-moteur-universel-de-tests.md) |
-| Associé à | [ARC-001 — Architecture de DevBlueprint V0.1](../architecture/architecture.md) |
-| Associé à | [DEC-005 — Déléguer les opérations déterministes aux outils](../decisions/deterministic-automation.md) |
-| Associé à | [M002 — M02 — Écosystème d’outils intégré](../roadmap/M002/M002.md) |
-| Associé à | [M003 — M03 — Environnement IA adaptatif](../roadmap/M003/M003.md) |
-| Associé à | [M004 — M04 — Automatisation intelligente et audits](../roadmap/M004/M004.md) |
-| Associé à | [M005 — M05 — Industrialisation et maintenance](../roadmap/M005/M005.md) |
+| Associé à | [roadmap](roadmap.md) |
+| Associé à | [DES-109-moteur-universel-de-tests](DES-109-moteur-universel-de-tests.md) |
+| Associé à | [architecture](../architecture/architecture.md) |
+| Associé à | [deterministic-automation](../decisions/deterministic-automation.md) |
+| Associé à | [M002](../roadmap/M002-ecosysteme-doutils-integre/M002.md) |
+| Associé à | [M003](../roadmap/M003-environnement-ia-adaptatif/M003.md) |
+| Associé à | [M004](../roadmap/M004-automatisation-intelligente-et-audits/M004.md) |
+| Associé à | [M005](../roadmap/M005-industrialisation-et-maintenance/M005.md) |
 
 <!-- blueprint:relations:end -->

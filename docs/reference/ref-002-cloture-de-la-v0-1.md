@@ -140,41 +140,41 @@ V0.2. Les décisions et rapports historiques restent référencés avec leur
 périmètre d’origine.
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=79526b53a24a8efc0b0fb21bc355a854cd3c2e08790119aab15d9497b8f01c36 -->
+<!-- blueprint:generated sha256=c8125c92ee38aeb30bf29313ff6afc0de8ebcb96a79d1d842a5c0cbc0d27e15a -->
 
 ## Tags
 
-- [Automation](../tags/automation.md)
-- [Documentation](../tags/documentation.md)
-- [Git](../tags/git.md)
-- [Changelog](../tags/changelog.md)
-- [Release](../tags/release.md)
-- [Ai Agents](../tags/ai-agents.md)
+- [automation](../tags/automation.md)
+- [documentation](../tags/documentation.md)
+- [git](../tags/git.md)
+- [changelog](../tags/changelog.md)
+- [release](../tags/release.md)
+- [ai-agents](../tags/ai-agents.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=6d994aee5d4a597c4d0e94abb6861ef76ad0f3291d8ad7b9538c5ab920e5ae37 -->
+<!-- blueprint:generated sha256=ae8744d09475f32b8d7ad5e40279858460356a39c21d3fcaf35ce9b59be63bec -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [ARC-001 — Architecture de DevBlueprint V0.1](../architecture/architecture.md) |
-| Associé à | [REF-001 — Contrats V0.1 et extensions prévues](contracts.md) |
-| Associé à | [DEC-002 — Développer DevBlueprint sur un socle installé et versionné](../decisions/self-hosting.md) |
-| Associé à | [DEC-003 — Standard Git Gitmoji et changelog de premier parent](../decisions/git-standard.md) |
-| Associé à | [DEC-004 — Réseau documentaire Markdown de DevBlueprint V0.1](../decisions/documentation.md) |
-| Associé à | [DEC-005 — Déléguer les opérations déterministes aux outils](../decisions/deterministic-automation.md) |
-| Associé à | [GUIDE-002 — Bootstrap et auto-mise à jour de DevBlueprint](../guides/bootstrap.md) |
-| Associé à | [GUIDE-004 — Commits Gitmoji, changelog, audits et releases](../guides/git-standard.md) |
-| Associé à | [GUIDE-005 — Tags, relations et navigation documentaire](../guides/documentation.md) |
-| Associé à | [REV-001 — Validation initiale de DevBlueprint 0.1.0](../reviews/validation.md) |
-| Associé à | [REV-002 — Validation du dépôt DevBlueprint auto-hébergé](../reviews/self-hosting.md) |
-| Associé à | [REV-003 — Validation du standard Git, changelog et release](../reviews/git-standard.md) |
-| Associé à | [REV-004 — Validation du standard Git et des contrôles de release V0.1](../reviews/git-standard-stabilization.md) |
-| Associé à | [REV-005 — Validation du réseau documentaire V0.1](../reviews/documentation-network.md) |
-| Associé à | [REV-006 — Validation des fondations adaptatives V0.1](../reviews/rev-006-validation-des-fondations-adaptatives-v0-1.md) |
-| Associé à | [REV-007 — Revue indépendante des espaces de développement Docker](../reviews/rev-007-espaces-developpement-distants.md) |
+| Associé à | [architecture](../architecture/architecture.md) |
+| Associé à | [contracts](contracts.md) |
+| Associé à | [self-hosting — decisions](../decisions/self-hosting.md) |
+| Associé à | [git-standard — decisions](../decisions/git-standard.md) |
+| Associé à | [documentation — decisions](../decisions/documentation.md) |
+| Associé à | [deterministic-automation](../decisions/deterministic-automation.md) |
+| Associé à | [bootstrap](../guides/bootstrap.md) |
+| Associé à | [git-standard — guides](../guides/git-standard.md) |
+| Associé à | [documentation — guides](../guides/documentation.md) |
+| Associé à | [validation](../reviews/validation.md) |
+| Associé à | [self-hosting — reviews](../reviews/self-hosting.md) |
+| Associé à | [git-standard — reviews](../reviews/git-standard.md) |
+| Associé à | [git-standard-stabilization](../reviews/git-standard-stabilization.md) |
+| Associé à | [documentation-network](../reviews/documentation-network.md) |
+| Associé à | [REV-006-validation-des-fondations-adaptatives-v0-1](../reviews/REV-006-validation-des-fondations-adaptatives-v0-1.md) |
+| Associé à | [REV-007-espaces-developpement-distants](../reviews/REV-007-espaces-developpement-distants.md) |
 
 <!-- blueprint:relations:end -->

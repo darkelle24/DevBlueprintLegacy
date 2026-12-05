@@ -176,7 +176,7 @@ class Roadmap:
             lines = ["## Planification", "", label(row["objective"]), "", label(row["final_value"]), "",
                      audit_level, ""]
             if dependencies := row.get("depends_on"):
-                links = [doc_sections.link(path, self.milestones[item]["overview"], item)
+                links = [doc_sections.link(path, self.milestones[item]["overview"])
                          if self.milestones[item].get("overview") else item for item in dependencies]
                 lines += ["Jalons préalables · " + ", ".join(links), ""]
             lines += ["### Critères de clôture", "", *["- " + label(item) for item in row["criteria"]],
@@ -190,14 +190,14 @@ class Roadmap:
                       "| --- | --- | --- | --- | --- |"]
             for feature in self.features_for(key):
                 item = self.features[feature]
-                links = [doc_sections.link(path, c["path"], c["id"]) for c in self.changes(feature)]
+                links = [doc_sections.link(path, c["path"]) for c in self.changes(feature)]
                 scope = ". ".join(label(entry).rstrip(".") for entry in item["scope"])
                 if links:
                     scope += " · " + ", ".join(links)
                 targets = ", ".join(item["targets"]) or "À attribuer"
                 dependencies = ", ".join(item.get("depends_on", [])) or "—"
                 criteria = " ".join(label(criterion) for criterion in item["criteria"])
-                heading = doc_sections.link(path, roadmap_structure.definition(self.project, feature), feature) if self.native else feature
+                heading = doc_sections.link(path, roadmap_structure.definition(self.project, feature)) if self.native else feature
                 lines.append(f"| {heading} | {scope} | {targets} | {dependencies} | {criteria} |")
             views[path] = "\n".join(lines)
         return views
@@ -285,9 +285,9 @@ class Roadmap:
         if len(keys) != 1:
             return {"ok": False, "issues": [{"code": "ambiguous-feature", "ids": keys}]}
         key = keys[0]
-        milestone, feature = key.rsplit("-", 1)
+        _, feature = key.rsplit("-", 1)
         row = self.features[key]
-        base = f"{self.project.logical('documentation')}/roadmap/{milestone}/{feature}"
+        base = prompt_records.folder(self.project, key)
         selected = (("definition", feature), ("prompt", "PROMPT")) if purpose == "start" else (
             ("prompt", "PROMPT"), ("progress", "PROGRESS"))
         indexed, issues = lifecycle.records(self.project)

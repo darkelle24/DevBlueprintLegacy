@@ -10,11 +10,17 @@ et le [guide du changelog](../../../.blueprint/instructions/git/changelog.md)
 selon la tâche. Utilisez `blueprint git validate` et `blueprint changelog status`
 pour obtenir les preuves mécaniques avant de rédiger.
 
-Avant de préparer l’index, exécutez `blueprint docs links repair --changed --apply`.
-Examinez le résultat, indexez uniquement les fichiers du commit, puis utilisez
-`blueprint docs links check --changed --staged` si aucun hook DevBlueprint
-n’est installé. Pour rattraper un oubli, consultez la
-[Skill Documentation](../blueprint-documentation/SKILL.md).
+Un agent distinct de l’agent développeur ouvre une session avec
+`blueprint git session start --count N`. Pour chaque lot, sélectionnez
+les fichiers concernés, exécutez `blueprint git before-commit` et créez
+le commit fonctionnel. Appelez `blueprint git session changelog --input
+<fichier.json>`, puis commitez immédiatement les fichiers indiqués avec
+le message proposé.
+
+Après le dernier couple, lancez une fois `blueprint git after-commit`.
+Si le rapport demande un commit de maintenance, utilisez les chemins et le
+message indiqués. Lancez `blueprint git before-push` et transmettez les SHA
+au supérieur, qui décide de la publication.
 
 Pour une rupture effective, appliquez 💥, le marqueur `!` et la mention **BREAKING CHANGE** dans le changelog.
 

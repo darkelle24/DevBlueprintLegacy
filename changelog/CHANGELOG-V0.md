@@ -61,7 +61,7 @@ la V0.2 au 1er décembre 2026.
 
 **🏗️ Conception et architecture :**
 
-- [Roadmap](../docs/design/roadmap.md)
+- [roadmap](../docs/design/roadmap.md)
 
 <!-- blueprint:commit 2f81d4ec5773fd59c53cbfa5987198d8661d8f89 -->
 ## 📝 docs(release): Intégrer la revue locale au dossier de clôture V0.1
@@ -84,11 +84,11 @@ Linux. La roadmap précise comment justifier le report d’un essai.
 
 **🔍 Audits et revues :**
 
-- [REV-009 — Audit de clôture V0.1](../docs/reviews/rev-009-audit-de-cloture-v0-1-et-passage-vers-v0-2-0.md)
+- [REV-009 — Audit de clôture V0.1](<../docs/reviews/REV-009-audit-de-cloture-v0-1-et-passage-vers-v0-2-0.md>)
 
 **🏗️ Conception et architecture :**
 
-- [Roadmap](../docs/design/roadmap.md)
+- [roadmap](../docs/design/roadmap.md)
 
 <!-- blueprint:commit ca12111ac49ce44b49fd78d343d0832b6db747cf -->
 ## 🐛 fix(markdownlint): Rendre le montage temporaire lisible dans Docker
@@ -115,7 +115,7 @@ et la configuration Markdownlint dans le montage en lecture seule.
 
 **🔍 Audits et revues :**
 
-- [REV-009 — Audit de clôture V0.1](../docs/reviews/rev-009-audit-de-cloture-v0-1-et-passage-vers-v0-2-0.md)
+- [REV-009 — Audit de clôture V0.1](<../docs/reviews/REV-009-audit-de-cloture-v0-1-et-passage-vers-v0-2-0.md>)
 
 <!-- blueprint:commit 032edd2dd5e5ac6bfb24cb3e1087aea692c6f705 -->
 ## 📝 docs(release): Consigner les preuves de clôture de la V0.1
@@ -139,15 +139,15 @@ REV-009 consigne la qualification disponible et les conditions du passage
 
 **🔍 Audits et revues :**
 
-- [REV-009 — Audit de clôture V0.1](../docs/reviews/rev-009-audit-de-cloture-v0-1-et-passage-vers-v0-2-0.md)
+- [REV-009 — Audit de clôture V0.1](<../docs/reviews/REV-009-audit-de-cloture-v0-1-et-passage-vers-v0-2-0.md>)
 
 **🏗️ Conception et architecture :**
 
-- [Roadmap](../docs/design/roadmap.md)
+- [roadmap](../docs/design/roadmap.md)
 
 **📋 Spécifications :**
 
-- [Tâches OpenSpec de qualification](<../docs/roadmap/M001/F005/archive/M001-F005-legacy-tasks-476c576129798c61.md>)
+- [Tâches OpenSpec de qualification](<../docs/roadmap/M001-fondations-et-stabilisation/F005-qualification-des-releases-et-migration-du-verrou/archive/M001-F005-legacy-tasks-476c576129798c61.md>)
 
 <!-- blueprint:commit de912163eb8be38626646d309a59b903e7b204f5 -->
 ## ⚡️ perf(copier): Éviter les appels Git inutiles sous Windows
@@ -203,11 +203,11 @@ L’entrée MCP générée pour Codex transmet `ProgramFiles` à Docker Desktop.
 
 **📋 Spécifications :**
 
-- [Tâches OpenSpec du workspace distant](<../docs/roadmap/M001/F007/archive/M001-F007-legacy-tasks-9350c9707ba011dd.md>)
+- [Tâches OpenSpec du workspace distant](<../docs/roadmap/M001-fondations-et-stabilisation/F007-qualification-du-workspace-distant/archive/M001-F007-legacy-tasks-9350c9707ba011dd.md>)
 
 **📚 Documentation :**
 
-- [Guide du workspace distant](../docs/guides/guide-011-espace-developpement-distant.md)
+- [Guide du workspace distant](<../docs/guides/GUIDE-011-espace-developpement-distant.md>)
 
 <!-- blueprint:commit 7e39420e5742a95e0b53d43b6d99243908c34b47 -->
 ## ✨ feat(audit): Ajouter l’audit global pour DevBlueprint 0.1.2
@@ -229,11 +229,11 @@ REV-008 rassemble les preuves disponibles pour le candidat `f5674b8`.
 
 **🔍 Audits et revues :**
 
-- [REV-008 — Audit global DevBlueprint 0.1.2](../docs/reviews/rev-008-audit-global-devblueprint-0-1-2.md)
+- [REV-008-audit-global-devblueprint-0-1-2](<../docs/reviews/REV-008-audit-global-devblueprint-0-1-2.md>)
 
 **📋 Spécifications :**
 
-- [Tâches OpenSpec de qualification](<../docs/roadmap/M001/F005/archive/M001-F005-legacy-tasks-476c576129798c61.md>)
+- [Tâches OpenSpec de qualification](<../docs/roadmap/M001-fondations-et-stabilisation/F005-qualification-des-releases-et-migration-du-verrou/archive/M001-F005-legacy-tasks-476c576129798c61.md>)
 
 <!-- blueprint:commit 71dfc7849aaddce5fddd715b5e57f31e4417777b -->
 ## 🔀 merge(remote-workspace): Intégrer les espaces de développement distants
@@ -268,15 +268,15 @@ Un module optionnel distribué par Copier donne à Codex et Hermes un accès MCP
 
 **🔍 Audits et revues :**
 
-- [Revue indépendante](../docs/reviews/rev-007-espaces-developpement-distants.md)
+- [Revue indépendante](<../docs/reviews/REV-007-espaces-developpement-distants.md>)
 
 **📋 Spécifications :**
 
-- [Changement OpenSpec](<../docs/roadmap/M001/F007/archive/M001-F007-legacy-proposal-30b8c61dc20868cf.md>)
+- [Changement OpenSpec](<../docs/roadmap/M001-fondations-et-stabilisation/F007-qualification-du-workspace-distant/archive/M001-F007-legacy-proposal-30b8c61dc20868cf.md>)
 
 **📚 Documentation :**
 
-- [Guide](../docs/guides/guide-011-espace-developpement-distant.md)
+- [Guide](<../docs/guides/GUIDE-011-espace-developpement-distant.md>)
 
 **🔗 Autres références :**
 
@@ -349,12 +349,12 @@ depuis un registre YAML qui conserve les entrées et les archives éditoriales.
 
 **📋 Spécifications :**
 
-- [OpenSpec — Gestion des releases](<../docs/roadmap/M001/F005/archive/M001-F005-legacy-spec-f51ed1aae894a89f.md>)
+- [OpenSpec — Gestion des releases](<../docs/roadmap/M001-fondations-et-stabilisation/F005-qualification-des-releases-et-migration-du-verrou/archive/M001-F005-legacy-spec-f51ed1aae894a89f.md>)
 
 **📚 Documentation :**
 
-- [GUIDE-010 — Gestion des versions et des releases](../docs/guides/guide-010-gestion-des-versions.md)
-- [REF-003 — Bilan de la gestion des releases](../docs/reference/ref-003-bilan-gestion-des-versions.md)
+- [GUIDE-010 — Gestion des versions et des releases](<../docs/guides/GUIDE-010-gestion-des-versions.md>)
+- [REF-003 — Bilan de la gestion des releases](<../docs/reference/REF-003-bilan-gestion-des-versions.md>)
 
 <!-- blueprint:commit ee3d74d101dbf300d72fe865f11a2ac17188e253 -->
 ## ✨ feat(socle): Intégrer les fondations adaptatives V0.1
@@ -398,7 +398,7 @@ profils et le contexte des agents à partir des données locales du projet.
 
 **🔍 Audits et revues :**
 
-- [REV-006 — Validation des fondations adaptatives V0.1](../docs/reviews/rev-006-validation-des-fondations-adaptatives-v0-1.md)
+- [REV-006-validation-des-fondations-adaptatives-v0-1](<../docs/reviews/REV-006-validation-des-fondations-adaptatives-v0-1.md>)
 
 **📋 Spécifications :**
 
@@ -616,10 +616,10 @@ CLI et leurs propres configurations.
 - La CLI Python et le template Copier créent et mettent à jour des dépôts autonomes.
 - Le socle réunit les validateurs, le réseau documentaire et les workflows des agents.
 - Le module optionnel de workspace distant relie Codex et Hermes à un projet Docker persistant.
-- Le registre de releases relie le changelog à Git ; [REV-009](../docs/reviews/rev-009-audit-de-cloture-v0-1-et-passage-vers-v0-2-0.md) distingue les vérifications réalisées de celles encore ouvertes.
+- Le registre de releases relie le changelog à Git ; [REV-009](<../docs/reviews/REV-009-audit-de-cloture-v0-1-et-passage-vers-v0-2-0.md>) distingue les vérifications réalisées de celles encore ouvertes.
 
 La clôture du cycle ne vaut pas publication de `0.1.2` et ne change pas le statut
-des [tâches de qualification](<../docs/roadmap/M001/F005/archive/M001-F005-legacy-tasks-476c576129798c61.md>).
+des [tâches de qualification](<../docs/roadmap/M001-fondations-et-stabilisation/F005-qualification-des-releases-et-migration-du-verrou/archive/M001-F005-legacy-tasks-476c576129798c61.md>).
 
 ## 0.1.1
 

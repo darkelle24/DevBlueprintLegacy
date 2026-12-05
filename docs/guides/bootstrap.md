@@ -135,13 +135,13 @@ le template qui sert à construire la CLI suivante. Il n'y a aucun
 déclenchement depuis l'installation, les tests ou la CI.
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=5d2ab882a43055846859f1106ee9ef7805ff7c96e258d9bb8cd2f7add1da6423 -->
+<!-- blueprint:generated sha256=ad8e1bb42976cf0388d51e87d52d883aaa5d06ac53c037a44fc84e054e46e3c7 -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [ARC-001 — Architecture de DevBlueprint V0.1](../architecture/architecture.md) |
-| Associé à | [DEC-002 — Développer DevBlueprint sur un socle installé et versionné](../decisions/self-hosting.md) |
+| Associé à | [architecture](../architecture/architecture.md) |
+| Associé à | [self-hosting — decisions](../decisions/self-hosting.md) |
 
 <!-- blueprint:relations:end -->

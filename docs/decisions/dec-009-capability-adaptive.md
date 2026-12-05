@@ -30,22 +30,22 @@ Les plans V0.1 restent inspectables localement et indiquent l’absence
 d’application des restrictions par le runtime.
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=435b99530836971fca76e7adeb83143a6904a2efbfa0bb8c257faafbb09a5231 -->
+<!-- blueprint:generated sha256=7dd793f6864caa5f75159dd5ac8b7aa0afb4b699ce51e410ee5bc6920b6e41c3 -->
 
 ## Tags
 
-- [Ai Agents](../tags/ai-agents.md)
-- [Automation](../tags/automation.md)
+- [ai-agents](../tags/ai-agents.md)
+- [automation](../tags/automation.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=73c1c90038b18010f92d472849821bb3db2efde8769891417c3c42c8b94dfbb7 -->
+<!-- blueprint:generated sha256=9ecfca9fd576990fdefe2b8f30a5767cb2f143c59ce9bd46f4f51964292909dd -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [DEC-008 — Generalist-first](dec-008-generalist-first.md) |
+| Associé à | [DEC-008-generalist-first](DEC-008-generalist-first.md) |
 
 <!-- blueprint:relations:end -->

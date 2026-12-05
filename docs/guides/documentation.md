@@ -15,16 +15,17 @@ relations:
 
 ## Réparer les références de fichiers
 
-Une fois le lot de modifications terminé, avant de préparer l’index Git :
+Dans une session Git, la commande `blueprint git after-commit` traite les
+références une fois le dernier couple de commits enregistré. Pour une
+réparation indépendante de la session, utilisez les commandes suivantes.
 
 ~~~shell
 blueprint docs links repair --changed --apply
 blueprint docs links check --changed --staged
 ~~~
 
-Le hook DevBlueprint effectue déjà le second contrôle s’il est installé.
-La réparation agit sur le worktree ; elle ne sélectionne aucun fichier pour
-le commit. Sans `--apply` (ou avec `--dry-run`), elle prévisualise les corrections.
+La réparation agit sur le worktree. L’indexation reste une opération Git
+explicite. Sans `--apply` (ou avec `--dry-run`), elle prévisualise les corrections.
 `--json` donne les fichiers concernés et `--details` liste tous les problèmes.
 
 | Situation | Commande |
@@ -46,6 +47,31 @@ wikiliens explicites et certains champs YAML/JSON sont pris en charge ; les
 chemins Python dont le contexte d’exécution est inconnu sont signalés sans
 être modifiés. Le réseau d’identifiants et les sections générées restent
 maintenus séparément par `blueprint doc sync`.
+
+## Normaliser des noms
+
+Les nouveaux dossiers de roadmap combinent l’identifiant stable et une
+description en minuscules, sans accent et limitée à dix mots. La commande
+`blueprint roadmap add` dérive la description du titre. Utilisez
+`--short-description` pour fournir une description plus courte. Le nom
+existant reste utilisable quand le titre évolue.
+
+~~~shell
+blueprint docs naming check --json
+blueprint docs naming repair --all --dry-run --json
+blueprint docs naming repair --all --apply --json
+~~~
+
+`--changed` et `--commit <SHA>` réduisent le périmètre. La normalisation met
+en majuscules les préfixes documentaires reconnus, répare les chemins puis
+régénère les sections protégées et les vues du changelog. Un conflit de noms
+ou d’identifiants bloque l’application. Les liens générés portent le nom réel
+du fichier cible sans extension. Le YAML conserve les identifiants canoniques.
+
+Pour sélectionner explicitement un renommage de casse sous Windows, retirez
+l’ancienne graphie de l’index avec `git update-index --force-remove -- <ancien>`,
+puis ajoutez la nouvelle avec `git -c core.ignorecase=false add -- <nouveau>`.
+Vérifiez les chemins dans `git diff --cached --name-status --find-renames`.
 
 ## Ajouter et relier un document
 
@@ -234,23 +260,23 @@ Markdown. Un adaptateur Graphify et une intégration Obsidian avancée
 restent à évaluer.
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=6cfa68e0fa7465908729d328bf8f4178fcd6d944e976dea497335b189988c6a4 -->
+<!-- blueprint:generated sha256=6f432fab155f45c811697f60b48e184110af682a21d16aa6e018cd59715316d8 -->
 
 ## Tags
 
-- [Documentation](../tags/documentation.md)
-- [Ai Agents](../tags/ai-agents.md)
+- [documentation](../tags/documentation.md)
+- [ai-agents](../tags/ai-agents.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=a4bca31713072069703f4d3a059eb64465dd57b5f23e7fadd612772fa13db97f -->
+<!-- blueprint:generated sha256=399bd62852f04ffa7d0bfcada01fc94cd1a9b214529e6b2e71da60a53b4154c8 -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [ARC-001 — Architecture de DevBlueprint V0.1](../architecture/architecture.md) |
-| Implémente | [DEC-004 — Réseau documentaire Markdown de DevBlueprint V0.1](../decisions/documentation.md) |
+| Associé à | [architecture](../architecture/architecture.md) |
+| Implémente | [documentation — decisions](../decisions/documentation.md) |
 
 <!-- blueprint:relations:end -->

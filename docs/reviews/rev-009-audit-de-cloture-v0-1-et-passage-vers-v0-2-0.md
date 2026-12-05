@@ -70,8 +70,8 @@ des tags distants ; le contrôle depuis le clone Linux est consigné plus haut.
 | P2 | Qualification du workspace distant | Le template distribue le module optionnel. Sa qualification Linux, persistance Docker, SSH avec Codex et Hermes et déploiement TrueNAS reste ouverte. Valider son périmètre et ses éventuels reports avant le bump. |
 | P2 | Couverture du changelog | Corrigé. Le journal couvre les trois entrées manquantes, `7e39420`, `884b59c` et `de91216`. La fusion `71dfc78` référence ses deux SHA intégrés et le filtre par module la retrouve. Cinq commits de maintenance documentaire sont exemptés par la convention. |
 
-[Tâches de release](../roadmap/M001/F005/archive/M001-F005-legacy-tasks-476c576129798c61.md) ·
-[Tâches du workspace](../roadmap/M001/F007/archive/M001-F007-legacy-tasks-9350c9707ba011dd.md) ·
+[Tâches de release](../roadmap/M001-fondations-et-stabilisation/F005-qualification-des-releases-et-migration-du-verrou/archive/M001-F005-legacy-tasks-476c576129798c61.md) ·
+[Tâches du workspace](../roadmap/M001-fondations-et-stabilisation/F007-qualification-du-workspace-distant/archive/M001-F007-legacy-tasks-9350c9707ba011dd.md) ·
 [Changelog](../../CHANGELOG.md)
 
 ## Preuves de qualification
@@ -103,15 +103,15 @@ suivent leurs autorisations propres. La roadmap propose Graphify et
 Obsidian, puis RTK et ccusage selon les compatibilités observées.
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=a9b55e9fc9113958550bcd59afdc51cd3c31b59889cd583274682df6ac43ef89 -->
+<!-- blueprint:generated sha256=a752120d671eff22003f2904c36d85b8821d29e36f3595f5faeb3b68d96df37b -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [REV-008 — Audit global DevBlueprint 0.1.2](rev-008-audit-global-devblueprint-0-1-2.md) |
-| Associé à | [REF-002 — État et clôture de la V0.1](../reference/ref-002-cloture-de-la-v0-1.md) |
-| Associé à | [DES-001 — Roadmap globale de DevBlueprint](../design/roadmap.md) |
-| Associé à | [GUIDE-010 — Gestion des versions, du changelog et des releases](../guides/guide-010-gestion-des-versions.md) |
+| Associé à | [REV-008-audit-global-devblueprint-0-1-2](REV-008-audit-global-devblueprint-0-1-2.md) |
+| Associé à | [REF-002-cloture-de-la-v0-1](../reference/REF-002-cloture-de-la-v0-1.md) |
+| Associé à | [roadmap](../design/roadmap.md) |
+| Associé à | [GUIDE-010-gestion-des-versions](../guides/GUIDE-010-gestion-des-versions.md) |
 
 <!-- blueprint:relations:end -->

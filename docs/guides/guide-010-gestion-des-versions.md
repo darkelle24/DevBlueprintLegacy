@@ -37,7 +37,7 @@ verrou appartiennent au parcours de mise à jour du socle.
 La précédence suit SemVer 2.0.0. `0.1.10` suit `0.1.9`.
 DevBlueprint sélectionne `policy.versioning: product_evolution`.
 Les enfants peuvent choisir `semver_strict`.
-[Décision de versionnement](../decisions/dec-010-versionnement-produit.md)
+[Décision de versionnement](../decisions/DEC-010-versionnement-produit.md)
 Une rupture durant `0.x` peut relever d'un MINOR, avec des preuves de
 compatibilité et un parcours de migration explicite. Une RC requiert les
 contrôles du type final. Le catalogue de versions privilégie les versions
@@ -247,29 +247,29 @@ les commandes sur un projet représentatif.
 [Standard de changelog](../../code/template/.blueprint/instructions/git/changelog.md)
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=c7cc08b12ff6b2adb32ec784e2d76b9a79846f80157921db96ee57357fb10e40 -->
+<!-- blueprint:generated sha256=67a046917362aaf2d8256ca6793033400407a05fa9856c5766595c97e9208b1f -->
 
 ## Tags
 
-- [Git](../tags/git.md)
-- [Changelog](../tags/changelog.md)
-- [Release](../tags/release.md)
+- [git](../tags/git.md)
+- [changelog](../tags/changelog.md)
+- [release](../tags/release.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=040040b14d624823462fde9514c4b88f1869a0a928ae125103a182d524892a75 -->
+<!-- blueprint:generated sha256=6adf0ac1cbafba9a14bd289e6a7dd6e7007df67c3585430a85ea7703374c7439 -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [DEC-003 — Standard Git Gitmoji et changelog de premier parent](../decisions/git-standard.md) |
-| Associé à | [DEC-010 — Versionner DevBlueprint par générations fonctionnelles](../decisions/dec-010-versionnement-produit.md) |
-| Associé à | [ARC-001 — Architecture de DevBlueprint V0.1](../architecture/architecture.md) |
-| Associé à | [DES-001 — Roadmap globale de DevBlueprint](../design/roadmap.md) |
-| Associé à | [GUIDE-002 — Bootstrap et auto-mise à jour de DevBlueprint](bootstrap.md) |
-| Associé à | [GUIDE-004 — Commits Gitmoji, changelog, audits et releases](git-standard.md) |
-| Associé à | [REF-002 — État et clôture de la V0.1](../reference/ref-002-cloture-de-la-v0-1.md) |
+| Associé à | [git-standard — decisions](../decisions/git-standard.md) |
+| Associé à | [DEC-010-versionnement-produit](../decisions/DEC-010-versionnement-produit.md) |
+| Associé à | [architecture](../architecture/architecture.md) |
+| Associé à | [roadmap](../design/roadmap.md) |
+| Associé à | [bootstrap](bootstrap.md) |
+| Associé à | [git-standard — guides](git-standard.md) |
+| Associé à | [REF-002-cloture-de-la-v0-1](../reference/REF-002-cloture-de-la-v0-1.md) |
 
 <!-- blueprint:relations:end -->

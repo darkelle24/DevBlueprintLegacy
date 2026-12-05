@@ -14,41 +14,41 @@ summary: ''
 Règles de journalisation, couverture des commits et traçabilité des changements.
 
 <!-- blueprint:tag-index:start -->
-<!-- blueprint:generated sha256=22747e78566c67194f75dde38baa9bab0c07799b3caf83f762840952368cf049 -->
+<!-- blueprint:generated sha256=62281c35a3587f6af08e319f09cf531002518c111db77c8a7fce2b818614e040 -->
 
 ## Documents associés
 
 ### Décisions
 
-- [DEC-003 — Standard Git Gitmoji et changelog de premier parent](../decisions/git-standard.md)
+- [git-standard — decisions](../decisions/git-standard.md)
   Choix de contrat, validation, couverture et préparation des releases.
-- [DEC-010 — Versionner DevBlueprint par générations fonctionnelles](../decisions/dec-010-versionnement-produit.md)
+- [DEC-010-versionnement-produit](../decisions/DEC-010-versionnement-produit.md)
   Versionnement orienté produit, preuves de compatibilité et planification
   indépendante des publications.
 
 ### Guides
 
-- [GUIDE-004 — Commits Gitmoji, changelog, audits et releases](../guides/git-standard.md)
+- [git-standard — guides](../guides/git-standard.md)
   Préparer un commit, documenter les changements et contrôler un candidat de
   release.
-- [GUIDE-010 — Gestion des versions, du changelog et des releases](../guides/guide-010-gestion-des-versions.md)
+- [GUIDE-010-gestion-des-versions](../guides/GUIDE-010-gestion-des-versions.md)
   Politiques de versionnement, preuves de publication et adoption du changelog
   structuré.
 
 ### Références
 
-- [REF-002 — État et clôture de la V0.1](../reference/ref-002-cloture-de-la-v0-1.md)
+- [REF-002-cloture-de-la-v0-1](../reference/REF-002-cloture-de-la-v0-1.md)
   Preuves, écarts et travaux de clôture des fondations DevBlueprint.
-- [REF-003 — Bilan de la gestion des versions et des releases](../reference/ref-003-bilan-gestion-des-versions.md)
+- [REF-003-bilan-gestion-des-versions](../reference/REF-003-bilan-gestion-des-versions.md)
   Périmètre livré, vérifications exécutées et conditions restantes pour clore la
   V0.1.
 
 ### Audits et revues
 
-- [REV-003 — Validation du standard Git, changelog et release](../reviews/git-standard.md)
+- [git-standard — reviews](../reviews/git-standard.md)
   Tests de la CLI, des hooks, des historiques Git, de la distribution et des
   workflows.
-- [REV-004 — Validation du standard Git et des contrôles de release V0.1](../reviews/git-standard-stabilization.md)
+- [git-standard-stabilization](../reviews/git-standard-stabilization.md)
   Validation locale de la distribution, de la traçabilité et des contrôles
   d'audit et de release.
 

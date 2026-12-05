@@ -90,24 +90,24 @@ et leur niveau d’approbation d’origine. Les choix de contrat, de placement e
 de priorité proposés dans DES-001 et DES-002 appellent un arbitrage humain.
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=f680a0206b715775e764cad6ce4bb30dc18524c3de9ed0a55b04c518d6316270 -->
+<!-- blueprint:generated sha256=d5b55387cd8dad3e4abac38d8b371a8e61c00740dd72a6e62168aa9fa0c0d26a -->
 
 ## Tags
 
-- [Automation](../tags/automation.md)
-- [Ai Agents](../tags/ai-agents.md)
-- [Documentation](../tags/documentation.md)
+- [automation](../tags/automation.md)
+- [ai-agents](../tags/ai-agents.md)
+- [documentation](../tags/documentation.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=c6aca0438647a0f5ae5d2147ac9825427fd4ad0f63454126a579cede905022ee -->
+<!-- blueprint:generated sha256=c97461335c17865527ccd2fac532a01dd3bd24e975375eec957472417bf09e8d -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [ARC-001 — Architecture de DevBlueprint V0.1](../architecture/architecture.md) |
-| Associé à | [DEC-005 — Déléguer les opérations déterministes aux outils](../decisions/deterministic-automation.md) |
+| Associé à | [architecture](../architecture/architecture.md) |
+| Associé à | [deterministic-automation](../decisions/deterministic-automation.md) |
 
 <!-- blueprint:relations:end -->

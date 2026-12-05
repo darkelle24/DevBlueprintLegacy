@@ -77,27 +77,27 @@ Adoption facultative et progressive : inventorier les commandes existantes, ajou
 Formats et compatibilité du protocole, deuxième framework, stockage et rétention des preuves, stratégie de snapshot et démarrage du pool. Trancher après les prototypes de qualification.
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=5d731d663b93dbf6c479bf3b08d976660f4ab20fe75eeba876c82809dfaad2c3 -->
+<!-- blueprint:generated sha256=46a080036c00ba50c602511c94dada0bcbbdc0859bcd8500938f89b31cf86aba -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [M002-F007 — Noyau Python et SDK de tests](../M002/F007/M002-F007.md) |
-| Associé à | [M002-F008 — Contrat et conformité des intégrations locales](../M002/F008/M002-F008.md) |
-| Associé à | [M002-F009 — CLI universelle et qualification locale](../M002/F009/M002-F009.md) |
-| Associé à | [M002-F010 — Catalogue et provenance Git des tests](../M002/F010/M002-F010.md) |
-| Associé à | [M002-F011 — Sélection et analyse d’impact initiale](../M002/F011/M002-F011.md) |
-| Associé à | [M002-F012 — Environnements persistants et dépendances mutualisées](../M002/F012/M002-F012.md) |
-| Associé à | [M002-F013 — Pool de workers et workspaces isolés](../M002/F013/M002-F013.md) |
-| Associé à | [M002-F014 — Ordonnancement et parallélisation initiale](../M002/F014/M002-F014.md) |
-| Associé à | [M002-F015 — Historique, preuves et rapports compacts](../M002/F015/M002-F015.md) |
-| Associé à | [M002-F016 — Skills universels de test](../M002/F016/M002-F016.md) |
-| Associé à | [M003-F009 — Tests mutualisés entre agents et runtimes](../M003/F009/M003-F009.md) |
-| Associé à | [M004-F008 — Politiques et preuves de validation des tests](../M004/F008/M004-F008.md) |
-| Associé à | [M005-F010 — Industrialisation des environnements de test](../M005/F010/M005-F010.md) |
-| Associé à | [M006-F007 — Qualification des tests sur les projets pilotes](../M006/F007/M006-F007.md) |
-| Associé à | [M007-F010 — Supervision des tests dans Studio](../M007/F010/M007-F010.md) |
-| Associé à | [M008-F010 — Interopérabilité externe des services de test](../M008/F010/M008-F010.md) |
+| Associé à | [M002-F007](../M002-ecosysteme-doutils-integre/F007-noyau-python-et-sdk-de-tests/M002-F007.md) |
+| Associé à | [M002-F008](../M002-ecosysteme-doutils-integre/F008-contrat-et-conformite-des-integrations-locales/M002-F008.md) |
+| Associé à | [M002-F009](../M002-ecosysteme-doutils-integre/F009-cli-universelle-et-qualification-locale/M002-F009.md) |
+| Associé à | [M002-F010](../M002-ecosysteme-doutils-integre/F010-catalogue-et-provenance-git-des-tests/M002-F010.md) |
+| Associé à | [M002-F011](../M002-ecosysteme-doutils-integre/F011-selection-et-analyse-dimpact-initiale/M002-F011.md) |
+| Associé à | [M002-F012](../M002-ecosysteme-doutils-integre/F012-environnements-persistants-et-dependances-mutualisees/M002-F012.md) |
+| Associé à | [M002-F013](../M002-ecosysteme-doutils-integre/F013-pool-de-workers-et-workspaces-isoles/M002-F013.md) |
+| Associé à | [M002-F014](../M002-ecosysteme-doutils-integre/F014-ordonnancement-et-parallelisation-initiale/M002-F014.md) |
+| Associé à | [M002-F015](../M002-ecosysteme-doutils-integre/F015-historique-preuves-et-rapports-compacts/M002-F015.md) |
+| Associé à | [M002-F016](../M002-ecosysteme-doutils-integre/F016-skills-universels-de-test/M002-F016.md) |
+| Associé à | [M003-F009](../M003-environnement-ia-adaptatif/F009-tests-mutualises-entre-agents-et-runtimes/M003-F009.md) |
+| Associé à | [M004-F008](../M004-automatisation-intelligente-et-audits/F008-politiques-et-preuves-de-validation-des-tests/M004-F008.md) |
+| Associé à | [M005-F010](../M005-industrialisation-et-maintenance/F010-industrialisation-des-environnements-de-test/M005-F010.md) |
+| Associé à | [M006-F007](../M006-adoption-et-maturite-operationnelle/F007-qualification-des-tests-sur-les-projets-pilotes/M006-F007.md) |
+| Associé à | [M007-F010](../M007-devblueprint-studio/F010-supervision-des-tests-dans-studio/M007-F010.md) |
+| Associé à | [M008-F010](../M008-ecosysteme-ouvert/F010-interoperabilite-externe-des-services-de-test/M008-F010.md) |
 
 <!-- blueprint:relations:end -->

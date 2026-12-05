@@ -90,23 +90,23 @@ remplacée avant publication par 1.0.0. Les références publiées sont
 attestées par Git.
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=b09ea4254f6fe7592a5e4217603f2f1c8dfde4d67abdaa4d3ac84668e8b92087 -->
+<!-- blueprint:generated sha256=f796eaefab97f729ceecaf204b550c4378c76e04d0240463490c060f8abf6269 -->
 
 ## Tags
 
-- [Release](../tags/release.md)
-- [Changelog](../tags/changelog.md)
+- [release](../tags/release.md)
+- [changelog](../tags/changelog.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=96c550f37b8cde268090b98797ff96505627e9328c07b6de75fde5c1ce050e1e -->
+<!-- blueprint:generated sha256=8f9ba1111555a1a45acf4956d31aea89e1b2bea70cbd2a2a261a06932823127b -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [DEC-003 — Standard Git Gitmoji et changelog de premier parent](git-standard.md) |
-| Associé à | [REV-009 — Audit de clôture V0.1 et passage vers V0.2.0](../reviews/rev-009-audit-de-cloture-v0-1-et-passage-vers-v0-2-0.md) |
+| Associé à | [git-standard — decisions](git-standard.md) |
+| Associé à | [REV-009-audit-de-cloture-v0-1-et-passage-vers-v0-2-0](../reviews/REV-009-audit-de-cloture-v0-1-et-passage-vers-v0-2-0.md) |
 
 <!-- blueprint:relations:end -->

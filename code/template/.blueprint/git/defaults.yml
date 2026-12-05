@@ -25,6 +25,7 @@ changelog:
   path: CHANGELOG.md
   start_after: null
   maintenance_exemption: true
+  session_start_after: null
   batch_size: 15
   blocking_push: false
   entry_format: legacy

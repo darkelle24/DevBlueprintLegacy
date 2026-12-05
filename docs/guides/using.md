@@ -13,7 +13,7 @@ relations:
 
 # Créer et maintenir un projet DevBlueprint
 
-Suivez le [tutoriel de démarrage](guide-012-premier-projet.md) pour installer
+Suivez le [tutoriel de démarrage](GUIDE-012-premier-projet.md) pour installer
 la CLI et obtenir un projet validé. Pour installer une roue locale approuvée,
 utilisez `python -m pip install chemin/vers/devblueprint-1.0.0-py3-none-any.whl`
 dans votre environnement virtuel. La roue embarque le template.
@@ -136,12 +136,12 @@ le rendu cible dans Git. Vérifiez l'état Git avant d'intégrer le résultat.
 installé peut vérifier. Git permet de revoir ces changements avant intégration.
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=bf0c604f39d80acaac32cf21ea5b3abdfd80464915bc738e0f0d3ced6a8738c8 -->
+<!-- blueprint:generated sha256=cc5039dfc91601734a6d9bd347aa98382da7a5b0682ad8cbab582aef4d32349f -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Associé à | [ARC-001 — Architecture de DevBlueprint V0.1](../architecture/architecture.md) |
+| Associé à | [architecture](../architecture/architecture.md) |
 
 <!-- blueprint:relations:end -->

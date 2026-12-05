@@ -2,6 +2,8 @@
 
 import ast
 import json
+import re
+import tomllib
 from dataclasses import dataclass
 from pathlib import PurePosixPath
 
@@ -9,8 +11,10 @@ import yaml
 
 from .core import Error, portable
 
-STRUCTURED = {".yaml", ".yml", ".json"}
+STRUCTURED = {".yaml", ".yml", ".json", ".toml"}
 PROVENANCE = {"archive", "archives", "examples", "legacy_source", "moved_from", "provenance", "reference_redirects"}
+FRONT_MATTER_PATH_LISTS = {"documents", "evidence", "references"}
+TOML_PATH = re.compile(r'''(?m)^[ \t]*(path|file|overview)[ \t]*=[ \t]*(?P<value>"[^"\r\n\\]+"|'[^'\r\n]+')[ \t]*(?=#|\r?$)''')
 
 
 @dataclass(frozen=True)
@@ -40,7 +44,7 @@ def root_path(value):
         return None
 
 
-def structured(text, name, affected):
+def structured(text, name, affected, *, front_matter=False):
     root_file = PurePosixPath(name).parent == PurePosixPath(".")
     workflow = name.startswith(".github/workflows/")
     is_json = name.endswith(".json")
@@ -64,20 +68,31 @@ def structured(text, name, affected):
                 if not isinstance(key, yaml.ScalarNode) or key.value in PROVENANCE:
                     continue
                 if not isinstance(value, yaml.ScalarNode):
-                    stack.append(value)
-                    continue
-                if value.tag != "tag:yaml.org,2002:str" or value.style not in (None, '"', "'"):
-                    continue
-                path = root_path(value.value)
-                if path not in affected:
+                    if front_matter and key.value in FRONT_MATTER_PATH_LISTS and isinstance(value, yaml.SequenceNode):
+                        for item in value.value:
+                            if field := path_field(item, text, affected):
+                                yield field
+                    else:
+                        stack.append(value)
                     continue
                 if (root_file and key.value in {"path", "file"}) or (
                     workflow and (key.value == "working-directory" or (key.value == "uses" and value.value.startswith("./")))
-                ):
-                    start, end = value.start_mark.index, value.end_mark.index
-                    raw = text[start:end]
-                    if raw in (value.value, '"' + value.value + '"', "'" + value.value + "'"):
-                        yield PathField(start, end, path, value.style or "", dot=value.value.startswith("./"))
+                ) or (front_matter and key.value == "overview"):
+                    if field := path_field(value, text, affected):
+                        yield field
+
+
+def path_field(node, text, affected):
+    if not isinstance(node, yaml.ScalarNode) or node.tag != "tag:yaml.org,2002:str" or node.style not in (None, '"', "'"):
+        return None
+    path = root_path(node.value)
+    if path not in affected:
+        return None
+    start, end = node.start_mark.index, node.end_mark.index
+    quote = node.style or ""
+    if text[start:end] == quote + node.value + quote:
+        return PathField(start, end, path, quote, dot=node.value.startswith("./"))
+    return None
 
 
 def python_paths(text, affected):
@@ -109,7 +124,26 @@ def python_paths(text, affected):
 
 def references(text, name, affected):
     suffix = PurePosixPath(name).suffix.casefold()
-    if suffix in STRUCTURED:
+    if suffix == ".toml":
+        try:
+            data = tomllib.loads(text)
+        except tomllib.TOMLDecodeError:
+            return
+        # A match is accepted only for a root field that the parser identified.
+        root = re.split(r"(?m)^[ \t]*\[", text, maxsplit=1)[0]
+        for match in TOML_PATH.finditer(root):
+            raw = match["value"]
+            path = root_path(raw[1:-1])
+            if data.get(match[1]) != raw[1:-1] or path not in affected:
+                continue
+            try:
+                tomllib.loads(text[:match.end()])
+            except tomllib.TOMLDecodeError:
+                continue
+            yield PathField(*match.span("value"), path, raw[0], dot=raw[1:-1].startswith("./"))
+    elif suffix in STRUCTURED:
         yield from structured(text, name, affected)
     elif suffix == ".py":
         yield from python_paths(text, affected)
+    elif suffix in {".md", ".markdown"} and (header := re.match(r"^(---\r?\n.*?)^---\r?$", text, re.M | re.S)):
+        yield from structured(header[1], name, affected, front_matter=True)

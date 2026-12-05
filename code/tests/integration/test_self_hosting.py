@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tomllib
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 import pytest
@@ -21,9 +22,13 @@ EXCLUDED = shutil.ignore_patterns("__pycache__")
 
 
 @pytest.fixture
-def self_host(tmp_path):
-    root = tmp_path / "DevBlueprint"
-    root.mkdir()
+def self_host():
+    # Keep the checkout root short enough for nested roadmap archives on Windows.
+    with TemporaryDirectory(prefix="db-copier-") as directory:
+        yield make_self_host(Path(directory))
+
+
+def make_self_host(root):
     for name in (
         ".agents", ".blueprint", ".copier-answers.yml", ".devcontainer", ".dockerignore", ".gitattributes",
         ".github", ".gitignore", ".vscode", "AGENTS.md", "CHANGELOG.md", "README.md", "blueprint.lock.yml",
@@ -73,7 +78,8 @@ def test_self_update_from_own_git_commit_preserves_all_project_code(self_host, t
     version_file = ".blueprint/VERSION"
     installed = (self_host / version_file).read_text(encoding="utf-8").strip()
     candidate = (self_host / TEMPLATE_DIRECTORY / version_file).read_text(encoding="utf-8").strip()
-    shared = (".vscode/settings.json", ".vscode/tasks.json", ".agents/README.md", "AGENTS.md")
+    shared = (".vscode/settings.json", ".vscode/tasks.json", ".agents/README.md",
+              ".github/workflows/documentation.yml", "AGENTS.md")
     if candidate == installed:
         major, minor, patch = installed.split(".")
         candidate = f"{major}.{minor}.{int(patch) + 1}"

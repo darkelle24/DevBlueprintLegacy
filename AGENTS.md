@@ -14,6 +14,10 @@ Préservez le travail en cours, les secrets et les autorisations. Le socle
 avant de modifier le produit, son template ou ses tests.
 Avant un commit, consultez la [convention Git](.blueprint/instructions/git/commit.md).
 
+L’agent développeur livre ses modifications, ses tests et sa documentation à
+l’agent supérieur. Un agent distinct réalise les commits à la demande et
+pilote la maintenance de fin de session. Le supérieur autorise le push.
+
 Sous Windows, utilisez PowerShell et les outils natifs, puis Docker Desktop
 pour les besoins Linux ou d’isolation. N’invoquez jamais WSL directement
 depuis la sandbox Windows. Appliquez les

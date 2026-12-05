@@ -58,23 +58,23 @@ moteur Docker, un serveur OpenSSH provisionné et les versions clientes
 désignées. Le guide du module décrit le scénario et les preuves à relever.
 
 <!-- blueprint:tags:start -->
-<!-- blueprint:generated sha256=4a8374e6e4fbfeaf095c33ecf9b75f436b33ed965a2cc8cf7ba5d4ccb60eb979 -->
+<!-- blueprint:generated sha256=f7ef31ce48cdcba667811d78dfc47a4bd36ab247fd61941906188fd110f93ea0 -->
 
 ## Tags
 
-- [Automation](../tags/automation.md)
-- [Ai Agents](../tags/ai-agents.md)
+- [automation](../tags/automation.md)
+- [ai-agents](../tags/ai-agents.md)
 
 <!-- blueprint:tags:end -->
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=f5466ebef85515f392609c24d55913f3eb91ac84e401d5d9d9769220ee213fc1 -->
+<!-- blueprint:generated sha256=6cca5d09dfe8a02a73bee9681f682aa1103dc995ce5543d37a20293d20adcd28 -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Valide | [DES-003 — Espaces de développement distants](../design/des-003-espaces-developpement-distants.md) |
-| Associé à | [GUIDE-011 — Utiliser un espace de développement Docker](../guides/guide-011-espace-developpement-distant.md) |
+| Valide | [DES-003-espaces-developpement-distants](../design/DES-003-espaces-developpement-distants.md) |
+| Associé à | [GUIDE-011-espace-developpement-distant](../guides/GUIDE-011-espace-developpement-distant.md) |
 
 <!-- blueprint:relations:end -->

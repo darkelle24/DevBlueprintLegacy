@@ -82,12 +82,12 @@ La mise à jour 0.1.1 a été appliquée dans une copie jetable. L'exécution de
 workflows sur GitHub Actions reste à vérifier.
 
 <!-- blueprint:relations:start -->
-<!-- blueprint:generated sha256=00d02cf31d1d56df8089dcdbfb06a81ba3e4fa7603db3dc0879432d7bf83432a -->
+<!-- blueprint:generated sha256=9483de42ded28642d9167709e5a607c32164b1854c3cd6134c29178be672f002 -->
 
 ## Relations documentaires
 
 | Relation | Document |
 | --- | --- |
-| Valide | [DEC-002 — Développer DevBlueprint sur un socle installé et versionné](../decisions/self-hosting.md) |
+| Valide | [self-hosting — decisions](../decisions/self-hosting.md) |
 
 <!-- blueprint:relations:end -->

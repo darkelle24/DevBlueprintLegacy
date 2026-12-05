@@ -5,8 +5,10 @@ description: Documenter les changements, les contrats et les migrations dans le 
 
 # Tenir le changelog DevBlueprint
 
-Après un commit ordinaire, appelez `blueprint changelog record --input
-<fichier.json> --json` (`-` pour stdin, `HEAD` par défaut). Fournissez `summary`
+En session, l’agent responsable appelle `blueprint git session changelog --input
+<fichier.json> --json` et commite immédiatement les fichiers indiqués.
+Pour documenter un commit hors session, utilisez `blueprint changelog record
+--input <fichier.json> --commit <SHA>`. Fournissez `summary`
 et `changes` (objets `type`, `description`, `scopes` facultatifs). Ajoutez
 `references`, `migrations`, `compatibility` ou `version_summary` au besoin.
 Pour les références, fournissez les chemins depuis la racine, avec les

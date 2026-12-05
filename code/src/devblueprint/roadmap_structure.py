@@ -3,13 +3,14 @@
 import posixpath
 import re
 from codecs import getincrementaldecoder
+from collections import defaultdict
 from hashlib import sha256
 from html import escape as escape_html, unescape as unescape_html
 from io import BytesIO
 from urllib.parse import quote, unquote
 
 from . import changelog, documentation, lifecycle, prompt_records
-from .core import Error, check, parse_yaml, yaml_text
+from .core import Error, check, git, parse_yaml, yaml_text
 from .distribution import apply_changes, current_bytes
 
 
@@ -35,8 +36,8 @@ FENCE = re.compile(r"^(?: {0,3}>[ \t]?)* {0,3}(?P<marker>`{3,}|~{3,})(?P<tail>[^
 GENERATED = re.compile(rb"^<!-- blueprint:(tags|relations|backlinks|roadmap):start -->.*?^<!-- blueprint:\1:end -->\r?\n?", re.M | re.S)
 
 
-def definition(project, key):
-    return f"{prompt_records.folder(project, key)}/{key}.md"
+def definition(project, key, **options):
+    return f"{prompt_records.folder(project, key, **options)}/{key}.md"
 
 
 def register(operations, action):
@@ -44,6 +45,7 @@ def register(operations, action):
     new.add_argument("type", choices=[*GROUPS, "subtask"])
     new.add_argument("--parent")
     new.add_argument("--title", required=True)
+    new.add_argument("--short-description", help="use this description for the milestone or feature directory")
     new.add_argument("--objective", required=True)
     new.add_argument("--criterion", action="append", required=True)
     new.add_argument("--related", action="append", default=[])
@@ -72,7 +74,11 @@ def add(roadmap, arguments):
     if number > 999:
         raise Error(f"Roadmap numbering exhausted for {prefix}")
     key = f"{prefix}{number:03d}"
-    path = definition(project, key)
+    description = getattr(arguments, "short_description", None)
+    if kind == "subtask" and description is not None:
+        raise Error("Short descriptions apply to milestone and feature directories")
+    path = definition(project, key, description=None if kind == "subtask" else
+                      arguments.title if description is None else description)
     if current_bytes(project, path) is not None:
         raise Error(f"Canonical definition already exists: {path}")
     if any(item not in indexed for item in arguments.related):
@@ -94,6 +100,8 @@ def add(roadmap, arguments):
                                  GROUPS[kind]: getattr(roadmap, GROUPS[kind]) | {key: planning}}
         check("roadmap", merged)
         extra = {"planning": planning}
+        if description is not None:
+            extra["short_description"] = description
     data = lifecycle.draft(kind, key, key, title, objective[:500], relations=relations, **extra)
     body = f"# {title}\n\n{objective}\n".encode("utf-8")
     pending = {path: (None, prompt_records.serialize(data, body))}
@@ -114,8 +122,16 @@ def load(project, config, at=None):
     check("roadmap-index", config)
     merged = {key: value for key, value in config.items() if key != "definitions"}
     merged.update(schema_version=1, milestones={}, features={})
+    directories = None
+    if at:
+        directories = defaultdict(list)
+        root = f"{project.logical('documentation')}/roadmap"
+        for path in git(project.root, "ls-tree", "-r", "-d", "--name-only", "-z", at, "--", root).split("\0"):
+            if "/" in path:
+                parent, name = path.rsplit("/", 1)
+                directories[parent].append(name)
     for key in config["definitions"]:
-        path = definition(project, key)
+        path = definition(project, key, directories=directories)
         content = changelog.snapshot_bytes(project.root, at, path) if at else current_bytes(project, path)
         if content is None:
             raise Error(f"Missing canonical roadmap definition: {path}")

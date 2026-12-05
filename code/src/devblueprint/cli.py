@@ -13,7 +13,7 @@ from pathlib import Path
 from filelock import Timeout
 
 from . import (
-    __version__, agent_catalog, changelog, distribution, doc_network, document_links, documentation, environment, external_tools,
+    __version__, agent_catalog, changelog, distribution, doc_network, document_links, document_naming, documentation, environment, external_tools,
     git_cli, git_standard, modules, release_ledger, release_manager, remote_workspace, roadmap, vscode_git,
 )
 from .core import Error, Project, check, emit_report, json_text, parse_yaml
@@ -185,6 +185,7 @@ def parser() -> argparse.ArgumentParser:
     document_links.register(group, action)
     docs = action(commands, "docs", "maintain project references").add_subparsers(dest="operation", required=True)
     document_links.register(docs, action)
+    document_naming.register(docs, action)
 
     group = action(commands, "tag", "manage Markdown tag pages").add_subparsers(dest="operation", required=True)
     action(group, "list", "list known tags and their usage").add_argument("--limit", type=bounded(1, 500), default=25)
@@ -287,7 +288,8 @@ def init(arguments) -> dict:
     return result
 
 
-def validate(project: Project, *, diagnose=False, contracts_only=False, changelog_ref=None) -> dict:
+def validate(project: Project, *, diagnose=False, contracts_only=False, changelog_ref=None,
+             installation_project=None) -> dict:
     issues = []
     checks = ["project"]
 
@@ -314,8 +316,8 @@ def validate(project: Project, *, diagnose=False, contracts_only=False, changelo
                 if diagnose or (required and not contracts_only):
                     result = inspect(
                         f"run-{name}",
-                        lambda: run_tool(modules.context(project, catalog, name))
-                        if required else modules.diagnostics(modules.context(project, catalog, name)),
+                        lambda: (run_tool if required else modules.diagnostics)(
+                            modules.context(project, catalog, name, installation_project=installation_project)),
                     )
                     if result and not result["ok"]:
                         details = result.get("findings", []) or result.get("sources", [])
@@ -474,6 +476,8 @@ def execute(arguments) -> dict | str:
             return documentation.new(project, arguments.type, arguments.title, arguments.summary, plan=plan)
         if command in ("doc", "docs") and operation == "links":
             return document_links.execute(arguments, project)
+        if (command, operation) == ("docs", "naming"):
+            return document_naming.execute(arguments, project)
         if command in ("doc", "tag"):
             return doc_network.execute(arguments, project)
         catalog = modules.discover(project)

@@ -19,14 +19,22 @@ SUBJECT = re.compile(rf"{QUALIFIER}: (\S(?:.*\S)?)\Z")
 TRAILER = re.compile(r"(?:BREAKING CHANGE|BREAKING-CHANGE|[A-Za-z][A-Za-z0-9-]*):[ \t]+\S")
 NATIVE_MERGE = re.compile(r"Merge (?:pull request #[1-9][0-9]* from \S+|(?:remote-tracking )?(?:branch(?:es)?|tags?|commits?) .+)")
 HOOK = b'#!/bin/sh\n# DevBlueprint commit-msg v1\nexec blueprint git validate --hook --message-file "$1"\n'
+PRE_PUSH_HOOK = (
+    b"#!/bin/sh\n# DevBlueprint pre-push v1\n"
+    b"while read -r local_ref local_sha remote_ref remote_sha; do\n"
+    b'    case "$local_ref" in\n'
+    b'        refs/heads/*) blueprint git before-push --head "$local_sha" || exit $? ;;\n'
+    b"    esac\n"
+    b"done\n"
+)
 
 
-def query(root: Path, *args: str, binary: bool = False) -> subprocess.CompletedProcess:
+def query(root: Path, *args: str, binary: bool = False, stdin: str | None = None) -> subprocess.CompletedProcess:
     env = {key: value for key, value in os.environ.items()
            if key.upper() not in {"GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_NAMESPACE"}}
     env.update(GIT_OPTIONAL_LOCKS="0", GIT_NO_REPLACE_OBJECTS="1")
     encoding = {} if binary else {"encoding": "utf-8", "errors": "replace"}
-    return subprocess.run(["git", "-C", str(root), *args], **encoding,
+    return subprocess.run(["git", "-C", str(root), *args], input=stdin, **encoding,
                           capture_output=True, timeout=60, check=False, env=env)
 
 
@@ -302,23 +310,25 @@ def validate_text(root: Path, rules: Policy, path: Path, *, hook: bool) -> dict:
     return message_result(rules, raw, merge=git_path.is_file(), email=email[1] if email else "")
 
 
-def hook_action(project: Project, operation: str, *, plan: bool) -> dict:
+def hook_action(project: Project, operation: str, *, plan: bool, pre_push: bool = False) -> dict:
     root = repo(project)
     custom = query(root, "config", "--get", "core.hooksPath")
     if custom.returncode != 1:
         raise Error("An existing core.hooksPath or Git configuration error prevents automatic hook management")
     common = Path(output(root, "rev-parse", "--path-format=absolute", "--git-common-dir").strip())
-    hook = scoped(common, "hooks/commit-msg")
+    relative = "hooks/pre-push" if pre_push else "hooks/commit-msg"
+    script = PRE_PUSH_HOOK if pre_push else HOOK
+    hook = scoped(common, relative)
     current = hook.read_bytes() if hook.is_file() else None
-    if linked(hook) or (hook.exists() and current != HOOK):
-        raise Error("The commit-msg hook already belongs to the project. Preserve it and wire in blueprint explicitly.")
+    if linked(hook) or (hook.exists() and current != script):
+        raise Error(f"The {hook.name} hook already belongs to the project. Preserve it and wire in blueprint explicitly.")
     install = operation == "install"
-    change = (current is None) if install else (current == HOOK)
+    change = (current is None) if install else (current == script)
     if change and not plan:
         if install:
             hook.parent.mkdir(parents=True, exist_ok=True)
             with hook.open("xb") as stream:
-                stream.write(HOOK)
+                stream.write(script)
             try:
                 hook.chmod(0o755)
             except OSError:
@@ -327,4 +337,4 @@ def hook_action(project: Project, operation: str, *, plan: bool) -> dict:
         else:
             hook.unlink()
     return {"ok": True, "plan": plan, "operation": operation, "changed": change and not plan,
-            "would_change": change, "hook": "hooks/commit-msg"}
+            "would_change": change, "hook": relative}

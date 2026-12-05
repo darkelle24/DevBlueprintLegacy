@@ -430,6 +430,7 @@ class ModuleContext:
     system: str
     architecture: str
     configuration: dict
+    installation_project: Project | None = None
 
     @property
     def name(self) -> str:
@@ -440,7 +441,8 @@ class ModuleContext:
         return tuple(self.manifest["permissions"])
 
 
-def context(project: Project, catalog: dict, name: str, override: dict | None = None) -> ModuleContext:
+def context(project: Project, catalog: dict, name: str, override: dict | None = None, *,
+            installation_project: Project | None = None) -> ModuleContext:
     manifest = selected_module(project, catalog, name)
     lock = read_lock(project)["modules"][name]
     mode = installation_mode(project, manifest)
@@ -449,21 +451,22 @@ def context(project: Project, catalog: dict, name: str, override: dict | None = 
     if system != "docker" and architecture not in lock["platforms"].get(system, []):
         raise Error(f"{name} does not support {system}/{architecture}")
     return ModuleContext(project, manifest, lock, trusted(name, manifest), mode, system,
-                         architecture, effective(project, catalog, name, override)["values"])
+                         architecture, effective(project, catalog, name, override)["values"], installation_project)
 
 
 def installation(context: ModuleContext, runtime: tuple) -> tuple[str, Path | str]:
+    project = context.installation_project or context.project
     identity = {
         "platform": context.system, "architecture": runtime[2] if context.mode == "docker" else context.architecture,
         "mode": context.mode,
         "lock": context.lock, "runtime": runtime[2:],
     }
     if context.mode == "project":
-        identity["clone"] = clone_id(context.project)
+        identity["clone"] = clone_id(project)
     key = sha(json_text(identity).encode("utf-8"))
     if context.mode == "docker":
         return key, f"devblueprint/{context.name}:{context.lock['tool_version']}-{key[:12]}"
-    root = context.project.path(".local") if context.mode == "project" else user_root()
+    root = project.path(".local") if context.mode == "project" else user_root()
     return key, scoped(root, installation_directory(context.name, key))
 
 
@@ -716,7 +719,8 @@ def module_status(project: Project, catalog: dict, name: str | None = None) -> l
     return result
 
 
-def lint(context: ModuleContext) -> dict:
+def lint(context: ModuleContext, *, paths=None, format_files=False) -> dict:
+    from . import doc_sections, document_links
     from .documentation import has_verbatim_payload
 
     runtime = runtime_for(context)
@@ -730,12 +734,17 @@ def lint(context: ModuleContext) -> dict:
     for pattern in context.configuration["globs"]:
         for file in context.project.root.glob(pattern):
             relative = file.relative_to(context.project.root).as_posix()
-            if any(part.startswith(".") or part == "node_modules" for part in relative.split("/")):
+            if (paths is not None and relative not in paths
+                    or any(part.startswith(".") or part == "node_modules" for part in relative.split("/"))):
                 continue
             if context.project.path(relative).is_file():
+                if format_files:
+                    text = document_links.load_text(file.read_bytes())
+                    if text is None or document_links.protected(relative, text, ()) or doc_sections.MARKER.search(text):
+                        continue
                 (verbatim if has_verbatim_payload(file, relative) else files).add(relative)
     if not files:
-        if verbatim:
+        if verbatim or paths is not None or format_files:
             return {"module": context.name, "ok": True, "files": 0, "exit_code": 0, "findings": []}
         raise Error("No Markdown files matched the effective configuration")
     with tempfile.TemporaryDirectory() as temporary:
@@ -756,13 +765,25 @@ def lint(context: ModuleContext) -> dict:
                 scope.chmod(0o755)
                 for path in scope.rglob("*"):
                     path.chmod(0o755 if path.is_dir() else 0o644)
-            args = ["docker", "run", "--rm", "--network", "none", "--read-only", "--mount",
-                    f"type=bind,src={scope},dst=/workspace,readonly", str(target), "--config",
+            mount = f"type=bind,src={scope},dst=/workspace" + ("" if format_files else ",readonly")
+            args = ["docker", "run", "--rm", "--network", "none", "--read-only", "--mount", mount, str(target), "--config",
                     ".markdownlint-cli2.yaml"]
         else:
             args = [runtime[0], str(adapter()["executable"](target)), "--config", ".markdownlint-cli2.yaml"]
+        if format_files:
+            args.append("--fix")
         result = subprocess.run(args, cwd=scope, capture_output=True, text=True, encoding="utf-8",
                                 errors="replace", check=False, timeout=240)
+        if format_files and result.returncode == 0:
+            from .distribution import apply_changes
+
+            pending = {}
+            for name in sorted(files):
+                before = context.project.require(name).read_bytes()
+                after = (scope / name).read_bytes()
+                if before != after:
+                    pending[name] = before, after
+            apply_changes(context.project, pending)
     # markdownlint output can include excerpts of project content. Keep only locations/rule identifiers.
     findings = []
     for line in (result.stdout + "\n" + result.stderr).splitlines():
@@ -770,3 +791,34 @@ def lint(context: ModuleContext) -> dict:
             findings.append({"location": match[1], "rule": match[2]})
     return {"module": context.name, "ok": result.returncode == 0, "files": len(files),
             "exit_code": result.returncode, "findings": findings}
+
+
+def maintenance(project, mode, *, paths=None, apply=False, installation_project=None):
+    """Run declared operations through the same trusted module adapters."""
+    catalog = discover(project)
+    tasks = [(name, step) for name in selected(project, catalog) for step in catalog[name].get("maintenance", ())
+             if mode in step["modes"]]
+    results = []
+    for name, step in sorted(tasks, key=lambda task: task[1]["action"]):
+        action = step["action"]
+        row = {"module": name, "action": action, "required": step.get("required", True)}
+        if apply:
+            try:
+                configured = context(project, catalog, name, installation_project=installation_project)
+                if name == "markdownlint":
+                    outcome = lint(configured, paths=paths, format_files=action == "format")
+                elif name == "lychee" and action == "validate":
+                    from .external_tools import check_links
+
+                    outcome = check_links(configured)
+                elif action == "validate":
+                    outcome = diagnostics(configured)
+                else:
+                    raise Error("This module has no formatting adapter")
+                row["ok"] = outcome["ok"]
+                if not outcome["ok"]:
+                    row["issues"] = outcome.get("findings", [])[:10]
+            except (Error, OSError, subprocess.TimeoutExpired) as exc:
+                row.update(ok=False, message=str(exc) if isinstance(exc, Error) else "Module execution failed")
+        results.append(row)
+    return results
